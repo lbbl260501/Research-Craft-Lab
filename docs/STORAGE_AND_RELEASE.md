@@ -21,3 +21,11 @@ Git 保存可编辑文本、模板、源稿、必要代码与小型结果。Driv
 Git 提交前运行检查并检查差异；同步前先读取远程状态，不强制覆盖。Drive 工程快照注明日期和来源版本，不作为 Git 冲突管理替代。
 
 公开发布文章、网站或仓库时逐项审阅引用、原始资料许可、实验真实性和公开范围。网站默认只在本地预览；本次不建立自动部署。
+
+## 长期扩容方案 v1.0（2026-11-20）
+
+详细的多云分层、容量风险、SHA-256 去重、合规 PDF 分卷、真实备份与教材知识压缩，统一见 [STORAGE_ARCHITECTURE](STORAGE_ARCHITECTURE.md)。
+
+`storage/providers.example.json` 中 GitHub/Google Drive 为已确认位置，Git LFS、Cloudflare R2、Backblaze B2 是候选方案，**未获得新账户授权，也未自动建立存储空间**。目前不把用户上传的版权不明原始教材放入 GitHub 或新的云端。
+
+按 `storage/README.md` 使用本地工具，原文抽取仅在 `local/` 中暂存，经原页核验后再形成原创 Markdown，见 [BOOK_DISTILLATION](BOOK_DISTILLATION.md)。
