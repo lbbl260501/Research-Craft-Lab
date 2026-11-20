@@ -7,11 +7,11 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: ��ҳ
+        text: 首页
       - href: map.qmd
-        text: ֪ʶ���о���ͼ
+        text: 知识与研究地图
       - href: workflow.qmd
-        text: ������ʽ
+        text: 工作方式
 
 format:
   html:

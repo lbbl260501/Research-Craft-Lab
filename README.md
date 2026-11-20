@@ -1,41 +1,41 @@
 # Research Craft Lab
 
-��������ҽѧ�����о��ߵĳ��ڿ��гɳ�����в�����ϵ��
+面向生物医学工程研究者的长期科研成长与科研产出体系。
 
-**֪ʶ���� �� �����ж� �� ���ġ���������˳ɳ���**
+**知识积累 → 科研判断 → 论文、基金与个人成长。**
 
-## �����￪ʼ
+## 从这里开始
 
-1. �Ķ� [�����ܸ�](docs/MASTER_PLAN.md) �� [��ǰ״̬](docs/STATE.md)��
-2. �� [֪ʶ��ͼ](docs/KNOWLEDGE_SCOPE.md) ����֪ʶ���� [��������](docs/RESEARCH_PIPELINE.md) �ƽ������о���
-3. ʹ�� [ģ��Ŀ¼](templates/README.md) �������⡢���ס�ʵ�顢���Ļ�����¼��
-4. �޸ĺ����� `python scripts/check_repo.py`������״̬���ύ Git��
+1. 阅读 [建设总纲](docs/MASTER_PLAN.md) 与 [当前状态](docs/STATE.md)。
+2. 按 [知识版图](docs/KNOWLEDGE_SCOPE.md) 保存知识，按 [科研流程](docs/RESEARCH_PIPELINE.md) 推进具体研究。
+3. 使用 [模板目录](templates/README.md) 创建问题、文献、实验、论文或基金记录。
+4. 修改后运行 `python scripts/check_repo.py`，更新状态并提交 Git。
 
-## �������
+## 内容入口
 
-| ·�� | ��; |
+| 路径 | 用途 |
 | --- | --- |
-| [knowledge](knowledge/README.md) | ��ѧ�����ʿ�ѧ��������ѧ��ҽѧ�����������ܷ�����ҽѧӰ������ҽ�� |
-| [literature](literature/README.md) | ��Ŀ��ʵ�ʺ˶���Χ��ԭ��λ����֤�� |
-| [research](research/README.md) | ��ѧ���⡢ʵ���������ʵ��������ġ����� |
-| [publications](publications/README.md) | �ӳ����о��ʲ��γ����������� |
-| [docs](docs/MASTER_PLAN.md) | �ܸ١�����֤�ݡ��Ǻźʹ洢�淶 |
-| [site](site/README.md) | Quarto �Ķ���ڣ����Զ����� |
+| [knowledge](knowledge/README.md) | 数学与物质科学、生命科学与医学、计算与智能方法、医学影像与生医工 |
+| [literature](literature/README.md) | 书目、实际核读范围、原文位置与证据 |
+| [research](research/README.md) | 科学问题、实验设计与真实结果、论文、基金 |
+| [publications](publications/README.md) | 从成熟研究资产形成文章与著作 |
+| [docs](docs/MASTER_PLAN.md) | 总纲、编审、证据、记号和存储规范 |
+| [site](site/README.md) | Quarto 阅读入口；不自动部署 |
 
-## ����Э��
+## 长期协作
 
-��ҳ�� ChatGPT �����о����ۺ�������飻���� Codex �����ļ�ά���빤��ִ�У�GitHub ����汾���о��ʲ���Google Drive ������Ȩԭʼ���Ϻʹ��͸������������Ӽ� [�洢����](docs/STORAGE_AND_RELEASE.md)��
+网页版 ChatGPT 用于研究讨论和内容审查；本地 Codex 用于文件维护与工程执行；GitHub 保存版本化研究资产；Google Drive 保存授权原始资料和大型附件。具体连接见 [存储索引](docs/STORAGE_AND_RELEASE.md)。
 
-�������ֱ��ʹ�ã�
+新聊天可直接使用：
 
-> �Ķ� AGENTS.md��docs/STATE.md �����ר�����ϡ��ȼ������������֪ʶ�ʲ������ƽ���ǰ���񣻺����޸ģ����� STATE.md��������һ�οɼ����Ĺ�����
+> 阅读 AGENTS.md、docs/STATE.md 和相关专题资料。先检查已有文献与知识资产，再推进当前任务；核验修改，更新 STATE.md，留下下一次可继续的工作。
 
-## ���γ�ʼ����Χ
+## 本次初始化范围
 
-2026-11-20 ��������졶�����н̸���ϵ��v3.0 �ܸ��ؽ�������Ŀ¼���淶��ģ�塢���ű��� Quarto ��վ�Ǽܡ������о� ZIP���ɽ��弰��������δǨ�룻������ʷ�����еĳɹ�������Ϊ�����Ѻ���������� [Ǩ���嵥](docs/MIGRATION.md)��
+2026-11-20 按最近聊天《审查科研教辅体系》v3.0 总纲重建。建立目录、规范、模板、检查脚本和 Quarto 网站骨架。聊天中旧 ZIP、旧讲义及其引用尚未迁入；不把历史聊天中的成果声明作为本次已核验结果。详见 [迁入清单](docs/MIGRATION.md)。
 
-��飺`python scripts/check_repo.py`��
+检查：`python scripts/check_repo.py`。
 
-����Ԥ���������а�װ Quarto����`quarto preview site`��
+本地预览（需另行安装 Quarto）：`quarto preview site`。
 
-���ֿ�����˽�п��л��ۣ��������ǰ��������Ҫ���������ݡ�
+本仓库用于私有科研积累；对外分享前单独审阅要发布的内容。
