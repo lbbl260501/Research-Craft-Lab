@@ -12,3 +12,7 @@
 - 原始大型资料只保存授权存储索引，不提交患者资料、凭据、书籍全文或模型权重。见 `docs/STORAGE_AND_RELEASE.md`。
 - 修改后运行适用检查；只报告实际通过的项目。更新 `docs/STATE.md` 的成果、未决问题和下一步，保留真实进度。
 - 不覆盖旧成果或自行制造当前研究方向。历史材料先按 `docs/MIGRATION.md` 核验再迁入。
+
+- 长期大文件分层原则：先查 `docs/STORAGE_ARCHITECTURE.md`，原始 PDF 不拆成 49 MiB 后提交普通 Git；只在有权限、按需、有预算的专用二进制存储中保存原件。
+- PDF 页面/字节分卷脚本只在本地生成和校验；未获授权不得推送书籍原件或提取全文。查看 `storage/README.md`。
+- 教材进入 `knowledge/` 的必须是来源可追溯的原创知识提炼。自动抽取的文本只写 `local/`；数学公式和图表未核对时明确标记。参见 `docs/BOOK_DISTILLATION.md`。
