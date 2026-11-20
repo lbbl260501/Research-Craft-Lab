@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-20",
+  "primary_index": "GitHub private repository, not a binary archive",
+  "providers": [
+    {"id": "github-core", "type": "git", "status": "connected", "role": "versioned source and original knowledge", "url": "https://github.com/lbbl260501/Research-Craft-Lab", "raw_pdf_upload": false},
+    {"id": "google-drive-main", "type": "drive", "status": "folder-established", "role": "authorized originals and attachments", "url": "https://drive.google.com/drive/folders/1eAOPJTUl-ywKUNHNTGHyNJDVqJMDOltp", "quota_must_be_checked_by_user": true},
+    {"id": "local-private", "type": "filesystem", "status": "user-configure", "role": "master originals / offline backup", "path": "local/", "requires_separate_backup": true},
+    {"id": "github-lfs", "type": "git-lfs", "status": "optional-not-enabled", "role": "authorized versioned binary assets", "never_upload_copyright_unclear": true},
+    {"id": "cloudflare-r2", "type": "s3-compatible", "status": "user-account-required", "role": "scalable object store / backup", "pricing_url": "https://developers.cloudflare.com/r2/pricing/"},
+    {"id": "backblaze-b2", "type": "s3-compatible", "status": "user-account-required", "role": "separate backup", "pricing_url": "https://www.backblaze.com/cloud-storage/pricing"}
+  ],
+  "security": "No API keys, passwords, signed URLs, patient data, unauthorized copyrighted files, or unreviewed raw extraction in Git"
+}
