@@ -39,3 +39,10 @@
 本地预览（需另行安装 Quarto）：`quarto preview site`。
 
 本仓库用于私有科研积累；对外分享前单独审阅要发布的内容。
+
+## 长期资料扩容与书本知识提炼（2026-11-20）
+
+- [多层存储与容量策略](docs/STORAGE_ARCHITECTURE.md)：GitHub/Drive/LFS/对象存储及权限边界。
+- [教材高保真知识提炼协议](docs/BOOK_DISTILLATION.md)：原始文件、临时提取、原创知识和科研证据分层。
+- [本地 PDF/资产工具](storage/README.md)：SHA-256 去重、48 MiB PDF 分卷、无损校验与页段提取。
+- [三本已收到教材的书目与质量状态](literature/books/catalog.md)：仅来源记录，原始 PDF 不入 Git。
