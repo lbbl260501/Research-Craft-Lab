@@ -1,0 +1,30 @@
+# Local research materials and imported raw chats
+docs/imports/
+local/
+data/
+secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pdf
+*.epub
+*.zip
+*.7z
+*.nii
+*.nii.gz
+*.dcm
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+# Build output
+site/_site/
+site/.quarto/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

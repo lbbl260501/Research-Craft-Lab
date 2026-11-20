@@ -1,0 +1,5 @@
+:root { --bs-body-color: #243342; }
+body { line-height: 1.8; }
+h1, h2 { color: #153f4f; }
+.navbar { border-bottom: 2px solid #2d897d; }
+table { font-size: .95rem; }

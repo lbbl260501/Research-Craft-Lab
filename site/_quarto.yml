@@ -1,0 +1,21 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Research Craft Lab"
+  navbar:
+    left:
+      - href: index.qmd
+        text: ��ҳ
+      - href: map.qmd
+        text: ֪ʶ���о���ͼ
+      - href: workflow.qmd
+        text: ������ʽ
+
+format:
+  html:
+    lang: zh
+    toc: true
+    theme: cosmo
+    css: styles.css
