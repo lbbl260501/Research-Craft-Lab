@@ -14,3 +14,16 @@
 | 误差指标 | 说明误差对象、平均方式、RMS/均值、样本与总体区别 |
 
 推导写出动机、假设、维度检查、关键变形、近似、极端情况与适用范围。登记新符号时附所属文件链接和版本。
+
+## 2026-11-21：观测与机制专题
+
+| 记号 | 本专题含义 | 范围 |
+| --- | --- | --- |
+| $\mathbf{x}^{\dagger},\mathbf{y}_{\mathrm{obs}},\widehat{\mathbf{x}}$ | 模型中的真实待估量、观测、估计 | 反问题正文；实验规格将观测简记为 $\mathbf y$ |
+| $\mathbf A,\mathbf\Gamma,\mathbf C_0,\mathbf C_{\mathrm{post}}$ | 测量矩阵、噪声协方差、先验协方差、后验协方差 | 维度及已知/正定条件在正文声明 |
+| $\lambda$ | 直接乘在平方范数前的惩罚权重 | Hansen 课件相应权重记为 $\lambda^2$，引用时注明 |
+| $\mathbf q_+,\mathbf q_-$ | 归一化的和方向、差方向 | 研究简报；方差不得与未归一化的和/差混写 |
+| $C_*,u,k,j$ | 稳态浓度、输入速率、有效流出系数、稳态通量 | 生化正文；通量按池体积归一化 |
+| $q(t),k_{\mathrm{turn}}$ | 标记比例、周转系数 | 生化正文的 $q$ 为标量，与研究简报的方向向量 $\mathbf q_\pm$ 区分 |
+
+对应正文：[反问题](../knowledge/math_physical/inverse_problems/01_forward_inverse_identifiability.md)、[生化](../knowledge/life_medicine/biochemistry/01_concentration_flux_observation.md)。
