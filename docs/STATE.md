@@ -62,3 +62,12 @@ Google Drive 资料根目录及 Sources / Research Attachments / Release Archive
 
 
 - 本轮文档检查：仓库现有检查脚本通过（UTF-8、必要入口、本地链接、全局来源索引）；本专题14个稳定ID及卡片路径已核对。完成医学案例交叉审读，收紧领域偏移表述并将证据链接对应到实际阅读版本。检查不包含模型复现或科学结论的独立验证。
+
+## 2026-11-21：手术视觉 Idea 重构（候选，待验证）
+
+- 新增 [IDEA-2026-002：When Inliers Are Not Independent](../research/questions/IDEA-2026-002-correlated-geometric-evidence.md) 和一页式 [Idea Card](../research/questions/IDEA-2026-002-card.md)。
+- 将原“匹配点越多越不稳定”修正为谨慎观察：iMED 不同匹配器的 inlier count / ratio 与 temporal drift 排序不一致；跨模型表格不能证明因果。
+- 新 Idea：检验 dense correspondences 是否因局部空间/时间相关性而高估独立几何证据；若成立，研究空间块相关残差、block bootstrap 帧级位姿不确定性与序列级共享外参融合。
+- 方法谱系明确排除 DKM/RoMa 已有 balanced sampling、CVPR 2023 DNLS-Covs 已有单对应点协方差、MAGSAC++ 已有鲁棒离群处理、IROS/T-RO 已有 log-det 信息选点。拟议新意只可能在“手术动态组织下跨对应相关误差及其对序列级外参估计/不确定性校准的影响”，尚未查新完毕。
+- iMED 参考外参来源为 ArUco/PnP/多帧优化，须检查参考不确定度与机械松动；同步双相机下组织形变不自动破坏瞬时极线约束。
+- 下一步优先 E0–E3：真值/协议核查、逐帧现象复现、控制 matcher/K/estimator、检验空间块残差相关性。若机制不成立即停止，不训练新网络。
