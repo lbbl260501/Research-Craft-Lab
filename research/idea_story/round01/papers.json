@@ -1,0 +1,899 @@
+{
+  "schema_version": "1.0",
+  "collection_id": "RCL-IDEA-STORY-ROUND01",
+  "title": "顶会论文、公开代码与科研问题第一轮底座",
+  "checked_at": "2026-11-21",
+  "timezone": "Asia/Shanghai",
+  "scope": "问题动机、引言叙述、方法必要性和证据设计；非穷尽综述、非性能排名、非已完成查新。",
+  "license_category_scope": "主仓库源代码；权重、第三方依赖和数据见各自字段。",
+  "counts": {
+    "papers": 14,
+    "license_categories": {
+      "unverified": 2,
+      "permissive": 7,
+      "restricted": 5
+    },
+    "groups": {
+      "surgical": 6,
+      "vision": 5,
+      "geometry": 3
+    }
+  },
+  "validation_scope": "正式主会出处、公开实现存在性、部分原文与源码、许可分层；全部local_run=not_run。",
+  "papers": [
+    {
+      "id": "IS01-ENDODAC",
+      "short_name": "EndoDAC",
+      "title": "EndoDAC: Efficient Adapting Foundation Model for Self-Supervised Depth Estimation from Any Endoscopic Camera",
+      "authors": [
+        "Beilei Cui",
+        "Mobarakol Islam",
+        "Long Bai",
+        "An Wang",
+        "Hongliang Ren"
+      ],
+      "venue": "MICCAI",
+      "year": 2024,
+      "official_url": "https://papers.miccai.org/miccai-2024/272-Paper0225.html",
+      "paper_url": "https://papers.miccai.org/miccai-2024/paper/0225_paper.pdf",
+      "code_url": "https://github.com/BeileiCui/EndoDAC",
+      "code_file_urls": [
+        "https://github.com/BeileiCui/EndoDAC/blob/main/trainer_end_to_end.py",
+        "https://github.com/BeileiCui/EndoDAC/blob/main/train_end_to_end.py"
+      ],
+      "license_category": "unverified",
+      "license_summary": "源码公开；根目录未见独立许可证，许可待核实；不计入宽松开源层。",
+      "weights_status": "README提供Depth Anything预训练与结果权重链接；未下载验证。",
+      "data_status": "SCARED训练、Hamlyn外部验证；需按官方条件取得数据并沿参考流程准备，非仓库内即用数据。",
+      "resource_note": "论文报告RTX 3090、20 epochs，DepthNet约1.6M可训练参数；该数值不是总显存或端到端资源需求。",
+      "reading_scope": [
+        "官方会议条目",
+        "正文§1、§2概览、§3及Tables 1–2",
+        "官方README与根文件列表",
+        "训练/评测循环片段"
+      ],
+      "paper_version_read": "MICCAI 2024官方开放PDF；附录未完整核读。",
+      "mechanism": "在少数据和未知内参条件下，以参数高效适配保留通用深度知识，并联合学习深度、位姿和内参。",
+      "inherited_ideas": [
+        "Depth Anything预训练深度表征",
+        "LoRA参数高效更新",
+        "基于视图重建的自监督深度和位姿学习"
+      ],
+      "strongest_evidence": "Table 1比较给定/估计内参与零样本/微调基础模型；Table 2检查适配模块。",
+      "limitation": "逐帧median scaling不证明绝对尺度可靠；Any Camera不代表覆盖所有设备术式；根许可未核实。",
+      "role": "priority",
+      "card_path": "papers/endodac.md",
+      "group": "surgical",
+      "local_run": "not_run",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "license_pending_observation",
+      "repo_head_observed": {
+        "repo": "BeileiCui/EndoDAC",
+        "status": "observed",
+        "sha": "22ec911b270d056fdd7f430474e4be407cce8287",
+        "url": "https://github.com/BeileiCui/EndoDAC/commit/22ec911b270d056fdd7f430474e4be407cce8287",
+        "committed_at": "2025-01-23T13:27:23Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01ENDODAC",
+      "read_text_url": "https://papers.miccai.org/miccai-2024/paper/0225_paper.pdf"
+    },
+    {
+      "id": "IS01-ENDODAV",
+      "short_name": "EndoDAV",
+      "title": "EndoDAV: Depth Any Video in Endoscopy with Spatiotemporal Accuracy",
+      "authors": [
+        "Zanwei Zhou",
+        "Chen Yang",
+        "Piao Yang",
+        "Xiaokang Yang",
+        "Wei Shen"
+      ],
+      "venue": "MICCAI",
+      "year": 2025,
+      "official_url": "https://papers.miccai.org/miccai-2025/0288-Paper1355.html",
+      "paper_url": "https://papers.miccai.org/miccai-2025/paper/1355_paper.pdf",
+      "code_url": "https://github.com/Zanue/EndoDAV",
+      "code_file_urls": [
+        "https://github.com/Zanue/EndoDAV/blob/main/trainer_end_to_end_video.py",
+        "https://github.com/Zanue/EndoDAV/blob/main/train_end_to_end_video.py"
+      ],
+      "license_category": "permissive",
+      "license_summary": "根仓库标MIT；预训练权重与第三方依赖需分别核对许可。",
+      "weights_status": "README声明已发布代码和模型权重，仓库有ckpts目录；未下载或校验全部权重。",
+      "data_status": "SCARED按24/3/8视频序列划分；Hamlyn21序列验证，后者无位姿标注而未报告TAE；数据需另行取得。",
+      "resource_note": "论文报告RTX 3090、ViT-S、16帧训练序列、20 epochs，约0.19M可训练参数；README提示代码仍在整理。",
+      "reading_scope": [
+        "官方会议条目",
+        "正文§1、§2框架与推理、§3及Tables 1–2",
+        "README与根目录",
+        "视频训练和评价实现片段"
+      ],
+      "paper_version_read": "MICCAI 2025官方开放PDF；未下载补充视频。",
+      "mechanism": "将单帧深度适配推进为序列一致性问题，结合投影约束和重叠片段深度对齐。",
+      "inherited_ideas": [
+        "Video Depth Anything视频深度表征与推理框架",
+        "SSB LoRA参数高效适配",
+        "深度和位姿联合自监督学习"
+      ],
+      "strongest_evidence": "Table 2的投影损失×推理对齐四组合消融；§3.1整段统一尺度/偏移对齐的评价协议。",
+      "limitation": "不能将表中重训的EndoDAC结果与其原文直接横比；Hamlyn缺少TAE；文档薄弱且未本地运行。",
+      "role": "priority",
+      "card_path": "papers/endodav.md",
+      "group": "surgical",
+      "local_run": "not_run",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "Zanue/EndoDAV",
+        "status": "observed",
+        "sha": "8a9681b43d9b3b1600ba5f389e1ef69120af37cf",
+        "url": "https://github.com/Zanue/EndoDAV/commit/8a9681b43d9b3b1600ba5f389e1ef69120af37cf",
+        "committed_at": "2025-09-25T00:31:53Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01ENDODAV",
+      "read_text_url": "https://papers.miccai.org/miccai-2025/paper/1355_paper.pdf"
+    },
+    {
+      "id": "IS01-ENDOSURF",
+      "short_name": "EndoSurf",
+      "title": "EndoSurf: Neural Surface Reconstruction of Deformable Tissues with Stereo Endoscope Videos",
+      "authors": [
+        "Ruyi Zha",
+        "Xuelian Cheng",
+        "Hongdong Li",
+        "Mehrtash Harandi",
+        "Zongyuan Ge"
+      ],
+      "venue": "MICCAI",
+      "year": 2023,
+      "official_url": "https://conferences.miccai.org/2023/files/downloads/MICCAI2023-Program-Book.pdf",
+      "paper_url": "https://arxiv.org/html/2307.11307v2",
+      "code_url": "https://github.com/Ruyi-Zha/endosurf",
+      "code_file_urls": [
+        "https://github.com/Ruyi-Zha/endosurf/blob/master/scripts.sh",
+        "https://github.com/Ruyi-Zha/endosurf/blob/master/src/trainer/trainer_endosurf.py"
+      ],
+      "license_category": "permissive",
+      "license_summary": "根仓库标MIT；依赖、数据及权重条件仍需分别遵循。",
+      "weights_status": "README给出模型权重入口及下载说明；未下载校验。",
+      "data_status": "ENDONERF和SCARED；需要预先提供深度、前景/器械掩膜和投影矩阵，数据按各自规则申请准备。",
+      "resource_note": "作者正文报告单RTX 3090、每场景100K迭代约9小时；适合小规模几何参照而非最快启动实验。",
+      "reading_scope": [
+        "作者arXiv v2 §1、§2.1–2.3、§3主实验",
+        "官方会议程序与作者发表记录",
+        "README、根文件列表和训练/2D/3D评测说明"
+      ],
+      "paper_version_read": "arXiv 2307.11307v2 HTML，2023-09-04；未逐字核对出版PDF。",
+      "mechanism": "分离形变、SDF几何与外观，将实体表面目标写入表示和优化。",
+      "inherited_ideas": [
+        "EndoNeRF规范空间与形变场",
+        "符号距离场与零水平集表面",
+        "NeuS相关体渲染与几何约束"
+      ],
+      "strongest_evidence": "Table 1同时评价图像、深度和点云距离；Figs.3–4展示外观与表面质量并非等价。",
+      "limitation": "把深度、掩膜和投影矩阵视为已提供；单场景拟合不是跨病例泛化；嵌套代码读取受限，未实现审计。",
+      "role": "reference",
+      "card_path": "papers/endosurf.md",
+      "group": "surgical",
+      "local_run": "not_run",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "Ruyi-Zha/endosurf",
+        "status": "observed",
+        "sha": "2b33413f0ad3770b5a262c162ea867e6fc5c67b1",
+        "url": "https://github.com/Ruyi-Zha/endosurf/commit/2b33413f0ad3770b5a262c162ea867e6fc5c67b1",
+        "committed_at": "2023-11-07T13:05:28Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01ENDOSURF",
+      "read_text_url": "https://arxiv.org/html/2307.11307v2"
+    },
+    {
+      "id": "IS01-DEFORM3DGS",
+      "short_name": "Deform3DGS",
+      "title": "Deform3DGS: Flexible Deformation for Fast Surgical Scene Reconstruction with Gaussian Splatting",
+      "authors": [
+        "Shuojue Yang",
+        "Qian Li",
+        "Daiyun Shen",
+        "Bingchen Gong",
+        "Qi Dou",
+        "Yueming Jin"
+      ],
+      "venue": "MICCAI",
+      "year": 2024,
+      "official_url": "https://papers.miccai.org/miccai-2024/206-Paper3887.html",
+      "paper_url": "https://papers.miccai.org/miccai-2024/paper/3887_paper.pdf",
+      "code_url": "https://github.com/jinlab-imvr/Deform3DGS",
+      "code_file_urls": [
+        "https://github.com/jinlab-imvr/Deform3DGS/blob/main/train.py",
+        "https://github.com/jinlab-imvr/Deform3DGS/blob/main/render.py",
+        "https://github.com/jinlab-imvr/Deform3DGS/blob/main/metrics.py"
+      ],
+      "license_category": "restricted",
+      "license_summary": "根LICENSE.md为Gaussian-Splatting研究/评估用途许可，含非商业限制；不是MIT或无限制商用许可。",
+      "weights_status": "场景级优化方法；本轮未确认独立发布的场景检查点，未运行训练。",
+      "data_status": "论文用EndoNeRF六片段和StereoMIS三段4–5秒短片；README为两个EndoNeRF示例给入口，完整六段获取性待核；需深度、掩膜和相机参数，StereoMIS转换脚本仅支持固定视角。",
+      "resource_note": "论文报告单RTX A5000、3000 iterations、特定EndoNeRF设置约64秒训练；不含本轮核验的端到端预处理成本。",
+      "reading_scope": [
+        "官方会议条目",
+        "作者arXiv v1 §1–3.3和结果/消融表",
+        "README与数据说明",
+        "根许可证",
+        "train.py训练片段"
+      ],
+      "paper_version_read": "arXiv 2405.17835v1 HTML，2024-05-28；官方PDF超出网页读取体积限制，未逐字核对最终版。",
+      "mechanism": "以可学习局部时间基函数兼顾形变表达和计算，并用运动感知点融合改善初始化。",
+      "inherited_ideas": [
+        "3D Gaussian Splatting显式表示与可微渲染",
+        "动态场景的形变表示",
+        "基函数组合表示逐点时间轨迹"
+      ],
+      "strongest_evidence": "§3.3保持流程不变替换FDM为Fourier/Polynomial或HexPlane，配合等训练时间和初始化消融。",
+      "limitation": "固定视角短片及已知深度/掩膜/相机前提；渲染指标不证明毫米级几何；训练计时不等于端到端成本；研究用途限制许可。",
+      "role": "priority",
+      "card_path": "papers/deform3dgs.md",
+      "group": "surgical",
+      "local_run": "not_run",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "restricted_source_reference",
+      "repo_head_observed": {
+        "repo": "jinlab-imvr/Deform3DGS",
+        "status": "observed",
+        "sha": "b06f0a501bd1c71aa70d9a48a8dd4810ccddb2b7",
+        "url": "https://github.com/jinlab-imvr/Deform3DGS/commit/b06f0a501bd1c71aa70d9a48a8dd4810ccddb2b7",
+        "committed_at": "2024-07-14T08:20:40Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01DEFORM3DGS",
+      "read_text_url": "https://arxiv.org/html/2405.17835v1"
+    },
+    {
+      "id": "IS01-TRACK2MAP",
+      "short_name": "Track2Map",
+      "title": "Track2Map: Online Deformable SLAM with Motion-Aware Pose Optimization in Robotic Surgery",
+      "authors": [
+        "Tianyi Song",
+        "Sierra Bonilla",
+        "Xinwei Ju",
+        "Evangelos B. Mazomenos",
+        "Danail Stoyanov",
+        "Adam Schmidt",
+        "Omid Mohareri",
+        "Sophia Bano",
+        "Francisco Vasconcelos"
+      ],
+      "venue": "MICCAI",
+      "year": 2026,
+      "official_url": "https://papers.miccai.org/miccai-2026/1083-Paper2834.html",
+      "paper_url": "https://papers.miccai.org/miccai-2026/paper/2834_paper.pdf",
+      "code_url": "https://github.com/styufo/Track2Map",
+      "code_file_urls": [
+        "https://github.com/styufo/Track2Map/blob/main/run.py"
+      ],
+      "license_category": "unverified",
+      "license_summary": "公开src/configs/run.py与运行模式；根目录未见独立许可证，归许可待核观察层。",
+      "weights_status": "复用CoTracker3在线权重与FoundationStereo权重，README给下载或依赖入口；未验证全部链接可下载。",
+      "data_status": "主要在StereoMIS验证；README给StereoMIS Tracking入口，主设置需双目、立体深度及相关标定和掩膜。",
+      "resource_note": "论文报告Tesla V100，当前约6秒/帧；online并非实时，依赖整合和逐帧优化负担需计入。",
+      "reading_scope": [
+        "官方会议条目",
+        "官方PDF §1–3、Tables 1–3及Limitations",
+        "作者项目页",
+        "README、根文件列表与run.py文件实体"
+      ],
+      "paper_version_read": "MICCAI 2026官方开放PDF；当次会议页面DOI尚未提供。",
+      "mechanism": "利用跟踪锚点初始化形变，并按运动证据门控位姿更新，避免组织运动被错误吸收为相机漂移。",
+      "inherited_ideas": [
+        "非刚性结构与相机运动的联合估计",
+        "动态Gaussian与锚点形变",
+        "CoTracker3二维跟踪",
+        "FoundationStereo立体深度"
+      ],
+      "strongest_evidence": "Table 3在轻/重先验噪声下去掉门控；Tables 1–2补充不同先验条件的重建和ATE/RPE。",
+      "limitation": "约6秒/帧非实时；主要一个数据集；门控可能在轴向运动、整体组织运动、遮挡、弱纹理与跟踪失败时失效；许可待核。",
+      "role": "priority",
+      "card_path": "papers/track2map.md",
+      "group": "surgical",
+      "local_run": "not_run",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry_doi_pending",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "license_pending_observation",
+      "repo_head_observed": {
+        "repo": "styufo/Track2Map",
+        "status": "observed",
+        "sha": "4076bd9cd04fa4fc0ba83838356a1ef9d6253c3e",
+        "url": "https://github.com/styufo/Track2Map/commit/4076bd9cd04fa4fc0ba83838356a1ef9d6253c3e",
+        "committed_at": "2026-08-04T11:29:23Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01TRACK2MAP",
+      "read_text_url": "https://papers.miccai.org/miccai-2026/paper/2834_paper.pdf"
+    },
+    {
+      "id": "IS01-END2REG",
+      "short_name": "End2Reg",
+      "title": "End2Reg: Learning Task-Specific Segmentation for Markerless Registration in Spine Surgery",
+      "authors": [
+        "Lorenzo Pettinari",
+        "Sidaty El Hadramy",
+        "Michael Wehrli",
+        "Philippe C. Cattin",
+        "Daniel Studer",
+        "Carol C. Hasler",
+        "Maria Licci"
+      ],
+      "venue": "MICCAI",
+      "year": 2026,
+      "group": "surgical",
+      "official_url": "https://papers.miccai.org/miccai-2026/0345-Paper1921.html",
+      "paper_url": "https://arxiv.org/html/2512.13402v2",
+      "code_url": "https://github.com/lorenzopettinari/End2Reg",
+      "code_file_urls": [
+        "https://github.com/lorenzopettinari/End2Reg/blob/main/experiments/end2reg.spinedepth/model.py"
+      ],
+      "license_category": "permissive",
+      "license_summary": "主仓库 MIT；依赖与数据另核。",
+      "weights_status": "未确认可直接下载的预训练检查点；未下载或运行。",
+      "data_status": "官方指向 SpineDepth / SpineAlign；SpineAlign 仅粗对齐，完整下载与使用条件尚未逐项验证。",
+      "resource_note": "作者 arXiv v2 §3.1 报告 RTX 5090 32 GB；最低硬件和总训练时长未核实。当前仓库优化实现与论文计时不能混用。",
+      "reading_scope": [
+        "官方主会条目",
+        "作者 arXiv v2 §1–3.2、Tables 1–2、§4",
+        "README、项目页与 MIT 文件",
+        "model.py 局部"
+      ],
+      "paper_version_read": "arXiv:2512.13402v2，2026-05-20；正式 PDF 因体积限制未读入。",
+      "mechanism": "由最终配准目标学习中间分割，让中间任务服从终端任务需求。",
+      "inherited_ideas": [
+        "KPConv 点云特征与分割",
+        "GeoTransformer 配准",
+        "Straight-Through Gumbel–Softmax 联合训练"
+      ],
+      "strongest_evidence": "§3.2：同架构联合与分步训练消融；Tables 1–2 分别看配准和任务相关分割。",
+      "limitation": "无分割标签不等于无配准监督；SpineAlign 的粗真值不支持临床导航精度结论。",
+      "role": "priority",
+      "local_run": "not_run",
+      "card_path": "papers/end2reg.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry_doi_pending",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "lorenzopettinari/End2Reg",
+        "status": "observed",
+        "sha": "953ebc8f0626cbf8cd685e0ef980cbef73a0aaee",
+        "url": "https://github.com/lorenzopettinari/End2Reg/commit/953ebc8f0626cbf8cd685e0ef980cbef73a0aaee",
+        "committed_at": "2026-10-28T13:19:55Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01END2REG",
+      "read_text_url": "https://arxiv.org/html/2512.13402v2"
+    },
+    {
+      "id": "IS01-LIGHTGLUE",
+      "short_name": "LightGlue",
+      "title": "LightGlue: Local Feature Matching at Light Speed",
+      "authors": [
+        "Philipp Lindenberger",
+        "Paul-Edouard Sarlin",
+        "Marc Pollefeys"
+      ],
+      "venue": "ICCV",
+      "year": 2023,
+      "group": "vision",
+      "official_url": "https://openaccess.thecvf.com/content/ICCV2023/html/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.html",
+      "paper_url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.pdf",
+      "code_url": "https://github.com/cvg/LightGlue",
+      "code_file_urls": [
+        "https://github.com/cvg/LightGlue/blob/main/lightglue/lightglue.py"
+      ],
+      "license_category": "permissive",
+      "license_summary": "LightGlue代码与预训练权重为Apache-2.0；SuperPoint权重及推理实现另有较严格许可，特征提取器依赖须分开核验。",
+      "weights_status": "作者仓库公开LightGlue预训练权重与加载入口；本轮未下载、校验或实际加载。",
+      "data_status": "完整训练包括合成单应预训练和MegaDepth微调，官方训练入口指向Glue Factory；数据须另行取得并核对条款。",
+      "resource_note": "可先复用权重比较固定与自适应计算；原文说明用检查点和混合精度在24GB GPU容纳32图像对，不等于完整训练总成本或本地最低配置已验证。",
+      "reading_scope": [
+        "部分章节：会议原文摘要与引言",
+        "部分章节：§3.3–3.5、自适应停止与剪枝、SuperGlue对照",
+        "部分章节：训练说明与Table 6效率消融",
+        "代码：get_pruning_mask与check_if_stop",
+        "仓库：预训练权重入口及许可"
+      ],
+      "paper_version_read": "ICCV 2023 CVF会议原文",
+      "mechanism": "把固定计算改为随输入难度自适应的计算：中间层预测稳定后提前结束，并移除高置信不可匹配点。",
+      "inherited_ideas": [
+        "问题谱系：局部特征匹配的鲁棒性与唯一性冲突",
+        "直接方法继承：SuperGlue的联合注意力匹配；本文重新设计匹配头、监督与计算分配",
+        "已有思想：提前退出与注意力机制不是本项目迁移后的自动创新",
+        "实现依赖：SuperPoint、DISK或ALIKED等特征提取器，其授权独立"
+      ],
+      "strongest_evidence": "原文§3.3、§3.5及Table 6将图像对难度、停止层数与速度联系起来，并配合精度—延迟分析。",
+      "limitation": "低纹理与反光下的错误自信可能损害提前退出；匹配稳定度不能解释成几何真值置信度或临床安全概率；医学迁移未验证。",
+      "role": "priority",
+      "local_run": "not_run",
+      "card_path": "papers/lightglue.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "cvg/LightGlue",
+        "status": "observed",
+        "sha": "5a650c444718caffc2669dc0094cde908f42dd73",
+        "url": "https://github.com/cvg/LightGlue/commit/5a650c444718caffc2669dc0094cde908f42dd73",
+        "committed_at": "2026-10-25T23:32:33Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01LIGHTGLUE",
+      "read_text_url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.pdf"
+    },
+    {
+      "id": "IS01-ROMA",
+      "short_name": "RoMa",
+      "title": "RoMa: Robust Dense Feature Matching",
+      "authors": [
+        "Johan Edstedt",
+        "Qiyu Sun",
+        "Georg Bökman",
+        "Mårten Wadenbäck",
+        "Michael Felsberg"
+      ],
+      "venue": "CVPR",
+      "year": 2024,
+      "group": "vision",
+      "official_url": "https://openaccess.thecvf.com/content/CVPR2024/html/Edstedt_RoMa_Robust_Dense_Feature_Matching_CVPR_2024_paper.html",
+      "paper_url": "https://arxiv.org/pdf/2305.15404v2",
+      "code_url": "https://github.com/Parskatt/RoMa",
+      "code_file_urls": [
+        "https://github.com/Parskatt/RoMa/blob/main/romatch/models/matcher.py",
+        "https://github.com/Parskatt/RoMa/blob/main/romatch/models/model_zoo/roma_models.py",
+        "https://github.com/Parskatt/RoMa/blob/main/romatch/models/model_zoo/__init__.py"
+      ],
+      "license_category": "permissive",
+      "license_summary": "主仓库代码 MIT，所附 DINOv2 为 Apache-2.0；RoMa 权重独立授权未完全澄清。该分类只描述主仓库代码，不覆盖权重、依赖和数据。",
+      "weights_status": "直接读取作者model_zoo/__init__.py，确认roma_outdoor.pth、roma_indoor.pth及DINOv2公开下载入口；未下载或测试加载。",
+      "data_status": "完整训练依赖MegaDepth、ScanNet及DKM预处理说明；本轮未取得或检查数据包。",
+      "resource_note": "作者训练示例使用四进程torchrun，这不是最低硬件保证；冻结DINOv2降低适配负担，但依赖其上游训练。仓库明确当前实现与原始实验代码有差异，复现需固定版本。",
+      "reading_scope": [
+        "部分章节：arXiv v2前七页，包括引言、§3、Table 1–2与训练说明",
+        "补充材料：CVF补充A–F及§I balanced sampling归属",
+        "代码：RegressionMatcher、roma_model、模型权重加载",
+        "仓库：代码许可、训练入口及复现版本差异"
+      ],
+      "paper_version_read": "作者arXiv v2，2023-12-11；另核读CVF 2024补充。CVF主文抓取失败，未冒称读过会议最终版。",
+      "mechanism": "把粗匹配的鲁棒性与细定位的精度需求分开：冻结DINOv2粗特征、专门细特征、粗尺度候选概率与局部鲁棒回归。",
+      "inherited_ideas": [
+        "问题谱系：稠密匹配的粗到细估计",
+        "直接算法继承：DKM作为baseline，沿用GP匹配编码器与refinement路线",
+        "直接实现继承：仓库明确codebase builds on DKM",
+        "明确归属：balanced sampling沿用DKM，不是RoMa的新提案，迁移后也不是本项目自动创新",
+        "上游模型：DINOv2的预训练表征"
+      ],
+      "strongest_evidence": "作者版Table 1比较冻结特征，Table 2逐步消融特征共享、细特征、解码器与损失；CVF补充§I明确采样继承。",
+      "limitation": "自然场景收益不证明手术迁移有效；反光、同步误差与跨时刻形变需分开诊断，组织形变本身不破坏同步标定双视图的瞬时极线约束。",
+      "role": "reference",
+      "local_run": "not_run",
+      "card_path": "papers/roma.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "Parskatt/RoMa",
+        "status": "observed",
+        "sha": "77f8d68803526dcddfd9b7a46bc76125bdc25f15",
+        "url": "https://github.com/Parskatt/RoMa/commit/77f8d68803526dcddfd9b7a46bc76125bdc25f15",
+        "committed_at": "2026-01-23T11:08:04Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01ROMA",
+      "read_text_url": "https://arxiv.org/pdf/2305.15404v2"
+    },
+    {
+      "id": "IS01-TAPIR",
+      "short_name": "TAPIR",
+      "title": "TAPIR: Tracking Any Point with Per-Frame Initialization and Temporal Refinement",
+      "authors": [
+        "Carl Doersch",
+        "Yi Yang",
+        "Mel Vecerik",
+        "Dilara Gokay",
+        "Ankush Gupta",
+        "Yusuf Aytar",
+        "João Carreira",
+        "Andrew Zisserman"
+      ],
+      "venue": "ICCV",
+      "year": 2023,
+      "group": "vision",
+      "official_url": "https://openaccess.thecvf.com/content/ICCV2023/html/Doersch_TAPIR_Tracking_Any_Point_with_Per-Frame_Initialization_and_Temporal_Refinement_ICCV_2023_paper.html",
+      "paper_url": "https://arxiv.org/pdf/2306.08637v2",
+      "code_url": "https://github.com/google-deepmind/tapnet",
+      "code_file_urls": [
+        "https://github.com/google-deepmind/tapnet/blob/main/tapnet/models/tapir_model.py"
+      ],
+      "license_category": "permissive",
+      "license_summary": "当前作者README明确除另列TAPVid-3D内容外代码及所链模型权重为Apache-2.0；部分TAP-Vid标注及视频为CC-BY 4.0，其他原始视频条款另核。",
+      "weights_status": "作者仓库提供TAPIR的JAX/PyTorch权重与配置入口；须与后续BootsTAPIR、TAPNext分开；本轮未下载或运行。",
+      "data_status": "官方训练基于Kubric及移动相机版本；TAP-Vid用于评价。官方JAX训练与第三方PyTorch训练实现须区分，数据未下载。",
+      "resource_note": "原文实验训练使用64 TPU-v3 cores；复用公开权重适合第一轮，完整重训不能称作低成本。标准全视频与在线模型的未来帧条件不同。",
+      "reading_scope": [
+        "部分章节：作者版引言与主要设计",
+        "部分章节：§5.3、Table 5简单组合基线与Table 6组件消融",
+        "部分章节：训练资源与公开模型差异",
+        "代码：estimate_trajectories及causal context接口",
+        "仓库：官方训练、权重表与许可"
+      ],
+      "paper_version_read": "作者arXiv v2，2023-08-30；正式发表信息由ICCV 2023官方页面核验。",
+      "mechanism": "用逐帧全局匹配恢复候选，再以局部时空信息精化轨迹和特征，结合不确定性估计处理全局恢复与局部定位的互补失败。",
+      "inherited_ideas": [
+        "问题谱系：Tracking Any Point及遮挡后重现",
+        "直接方法关系：TAP-Net逐帧搜索与PIPs精化机制的组合",
+        "已有思想：粗到细与不确定性估计并非医学迁移后的自动创新",
+        "实现版本边界：当前tapnet内含多个后续模型，后续成绩不代表原始TAPIR"
+      ],
+      "strongest_evidence": "§5.3 Table 5设置Chain-Free PIPs和Simple Combination，Table 6逐一移除组件，检验收益是否超出直接拼接。",
+      "limitation": "切割造成表面点身份或拓扑变化不等于普通遮挡；在线试验不能借用未来帧；模型不确定性未建立临床安全含义，医学迁移未验证。",
+      "role": "reference",
+      "local_run": "not_run",
+      "card_path": "papers/tapir.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "google-deepmind/tapnet",
+        "status": "observed",
+        "sha": "ceedd60bb9f6c9f7c74796e4445aff6c6ddf7c9b",
+        "url": "https://github.com/google-deepmind/tapnet/commit/ceedd60bb9f6c9f7c74796e4445aff6c6ddf7c9b",
+        "committed_at": "2026-11-02T17:40:00Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01TAPIR",
+      "read_text_url": "https://arxiv.org/pdf/2306.08637v2"
+    },
+    {
+      "id": "IS01-DUST3R",
+      "short_name": "DUSt3R",
+      "title": "DUSt3R: Geometric 3D Vision Made Easy",
+      "authors": [
+        "Shuzhe Wang",
+        "Vincent Leroy",
+        "Yohann Cabon",
+        "Boris Chidlovskii",
+        "Jérôme Revaud"
+      ],
+      "venue": "CVPR",
+      "year": 2024,
+      "group": "vision",
+      "official_url": "https://openaccess.thecvf.com/content/CVPR2024/html/Wang_DUSt3R_Geometric_3D_Vision_Made_Easy_CVPR_2024_paper.html",
+      "paper_url": "https://arxiv.org/html/2312.14132v3",
+      "code_url": "https://github.com/naver/dust3r",
+      "code_file_urls": [
+        "https://github.com/naver/dust3r/blob/main/dust3r/model.py"
+      ],
+      "license_category": "restricted",
+      "license_summary": "代码CC-BY-NC-SA 4.0，非商用；权重另要求遵守公共训练数据及基础检查点的许可，不能写作任意商用开源。",
+      "weights_status": "作者提供224/512分辨率及不同预测头的三类预训练检查点和Hugging Face加载入口；本轮未下载或加载。",
+      "data_status": "完整训练涉及多个公共数据集，用户须各自下载、同意条款并预处理；本轮只记录入口。",
+      "resource_note": "公开检查点使用ViT-L编码器与ViT-B解码器；依赖CroCo预训练和多数据集训练，第一轮适合复用权重与分析表示，不承诺从零训练。",
+      "reading_scope": [
+        "部分章节：作者修订版引言、点图定义与§3.1",
+        "部分章节：下游量与全局对齐概念、§4.5–4.6局限和消融",
+        "代码：AsymmetricCroCo3DStereo及load_model",
+        "仓库：权重、训练数据前提与许可"
+      ],
+      "paper_version_read": "作者arXiv v3，2024-12-02后续修订版；正式发表信息由CVPR 2024官方页面核验，未声称逐页读过会议最终版。",
+      "mechanism": "直接预测两图像在共同参考系中的点图，再由该表示恢复相机、深度与对应等量，改变串联求解的前置依赖。",
+      "inherited_ideas": [
+        "问题谱系：多视图几何、SfM与MVS",
+        "直接训练与实现继承：CroCo跨视图预训练与仓库子模块",
+        "已有构件：ViT、预训练和全局优化不是本项目可重新命名的原理",
+        "贡献识别：共同参考系点图在本篇组织多任务输出，不等于所有几何原理被替代"
+      ],
+      "strongest_evidence": "§3.1明确共同参考系点图；同一模型检验多类几何任务，§4.6消融预训练/分辨率，§4.5同时报告与专用已知相机MVS的精度边界。",
+      "limitation": "无输入标定不等于标定无价值；尺度、动态、反光及医学域外先验仍需验证，视觉上平滑的点云不是毫米级真值。",
+      "role": "reference",
+      "local_run": "not_run",
+      "card_path": "papers/dust3r.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "restricted_source_reference",
+      "repo_head_observed": {
+        "repo": "naver/dust3r",
+        "status": "observed",
+        "sha": "4c24a6ebf04809f2cfe59915e51779c8984aaa40",
+        "url": "https://github.com/naver/dust3r/commit/4c24a6ebf04809f2cfe59915e51779c8984aaa40",
+        "committed_at": "2025-07-01T12:36:01Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01DUST3R",
+      "read_text_url": "https://arxiv.org/html/2312.14132v3"
+    },
+    {
+      "id": "IS01-MONST3R",
+      "short_name": "MonST3R",
+      "title": "MonST3R: A Simple Approach for Estimating Geometry in the Presence of Motion",
+      "authors": [
+        "Junyi Zhang",
+        "Charles Herrmann",
+        "Junhwa Hur",
+        "Varun Jampani",
+        "Trevor Darrell",
+        "Forrester Cole",
+        "Deqing Sun",
+        "Ming-Hsuan Yang"
+      ],
+      "venue": "ICLR",
+      "year": 2025,
+      "group": "vision",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/ce1710ff5b66f89b0d707bf1ec2850bf-Abstract-Conference.html",
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ce1710ff5b66f89b0d707bf1ec2850bf-Paper-Conference.pdf",
+      "code_url": "https://github.com/Junyi42/monst3r",
+      "code_file_urls": [
+        "https://github.com/Junyi42/monst3r/blob/main/demo.py",
+        "https://github.com/Junyi42/monst3r/blob/main/dust3r/cloud_opt/base_opt.py"
+      ],
+      "license_category": "restricted",
+      "license_summary": "代码LICENSE及作者Hugging Face模型卡均为CC-BY-NC-SA 4.0；光流模型、DUSt3R基础检查点及数据条款另核。",
+      "weights_status": "作者提供Google Drive与Hugging Face微调权重；Hugging Face模型卡许可已核对；本轮未下载、加载或运行。",
+      "data_status": "论文微调使用具深度和相机位姿的PointOdyssey、TartanAir、Spring、Waymo；各自获取和使用条款需核对，未下载数据。",
+      "resource_note": "正式论文报告25轮、每轮20000图像对的微调，用2×RTX6000 48GB约一天；这是已有DUSt3R后的适配成本，不是从零成本。",
+      "reading_scope": [
+        "部分章节：ICLR正式原文摘要、引言、Fig.2与§3.1–3.3",
+        "部分章节：§4.1训练资源、§4.5与Table 5消融",
+        "部分章节：局限与全前向重建附录边界",
+        "代码：get_reconstructed_scene、compute_global_alignment与动态掩码处理",
+        "仓库及模型卡：代码/权重许可"
+      ],
+      "paper_version_read": "ICLR 2025官方会议全文",
+      "mechanism": "保留DUSt3R点图但赋予逐时刻含义，以动态数据微调解码器和头，再以视频全局优化整合几何。",
+      "inherited_ideas": [
+        "问题谱系：动态场景几何中的相机与物体运动混淆",
+        "直接表示/骨干继承：DUSt3R点图与网络；CroCo为其上游预训练",
+        "已有构件：局部微调、光流约束与全局优化不因组合便成为新原理",
+        "贡献分解：区分保留的表示、时间含义、训练策略和视频优化，引用不自动意味着继承"
+      ],
+      "strongest_evidence": "Fig.2及§3.1检查静态模型与真值动态掩码补救，Table 5分别改变数据、微调范围和优化损失，形成比只换网络更直接的对照。",
+      "limitation": "长遮挡、域外输入与动态内参仍有限制；自然/驾驶动态数据不验证组织力学，也不能直接支持实时手术导航有效性。",
+      "role": "reference",
+      "local_run": "not_run",
+      "card_path": "papers/monst3r.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "restricted_source_reference",
+      "repo_head_observed": {
+        "repo": "Junyi42/monst3r",
+        "status": "observed",
+        "sha": "574cc77ad278bad582f470e5382624e01f8769a7",
+        "url": "https://github.com/Junyi42/monst3r/commit/574cc77ad278bad582f470e5382624e01f8769a7",
+        "committed_at": "2025-06-16T21:01:47Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01MONST3R",
+      "read_text_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ce1710ff5b66f89b0d707bf1ec2850bf-Paper-Conference.pdf"
+    },
+    {
+      "id": "IS01-DPVO",
+      "short_name": "DPVO",
+      "title": "Deep Patch Visual Odometry",
+      "authors": [
+        "Zachary Teed",
+        "Lahav Lipson",
+        "Jia Deng"
+      ],
+      "venue": "NeurIPS",
+      "year": 2023,
+      "group": "geometry",
+      "official_url": "https://papers.neurips.cc/paper_files/paper/2023/hash/7ac484b0f1a1719ad5be9aa8c8455fbb-Abstract-Conference.html",
+      "paper_url": "https://papers.neurips.cc/paper_files/paper/2023/file/7ac484b0f1a1719ad5be9aa8c8455fbb-Paper-Conference.pdf",
+      "code_url": "https://github.com/princeton-vl/DPVO",
+      "code_file_urls": [
+        "https://github.com/princeton-vl/DPVO/blob/main/train.py",
+        "https://github.com/princeton-vl/DPVO/blob/main/download_models_and_data.sh"
+      ],
+      "license_category": "permissive",
+      "license_summary": "官方仓库根许可为 MIT；第三方组件仍需分别核查。",
+      "weights_status": "官方 README 和下载脚本提供预训练模型入口；本轮未下载或校验权重。",
+      "data_status": "论文使用 TartanAir 监督训练；仓库有多数据集评估入口。全部训练数据的体积、获取和许可未独立审计。",
+      "resource_note": "论文 Sec. 3.2 报告单 RTX 3090、240k 步、约 3.5 天；未复现。README 约 2 GB 是模型与示例包，非全部训练数据。",
+      "reading_scope": [
+        "正式会议 metadata",
+        "Introduction",
+        "Sec. 3 表示与更新机制",
+        "Sec. 3.2 训练",
+        "Sec. 3.3 系统部分",
+        "Sec. 4.1 / Fig. 6 消融",
+        "Fig. 7 效率文字",
+        "官方 README、LICENSE、训练/下载入口"
+      ],
+      "paper_version_read": "NeurIPS 2023 正式论文 PDF（含附录），未逐页视觉检查",
+      "mechanism": "用保留局部上下文的稀疏图像块、循环时序更新和可微束调整，重新分配对应计算预算。",
+      "inherited_ideas": [
+        "经典视觉里程计的稀疏和图像块匹配",
+        "DROID-SLAM 等方法的学习式对应更新与可微几何优化",
+        "随机采样、可靠性筛选和动态区域过滤均须追溯已有工作"
+      ],
+      "strongest_evidence": "Fig. 6 分别比较点/块、更新算子组件及采样策略，并结合 Fig. 7 检查效率；避免仅依赖最终 ATE。",
+      "limitation": "静态几何和单目尺度需与组织形变区别；当前仓库还含 2024 DPV-SLAM，需锁定 commit 和功能。医学采样迁移未验证，最近邻与朴素强基线待查。",
+      "role": "priority",
+      "local_run": "not_run",
+      "card_path": "papers/dpvo.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "open_code_core",
+      "repo_head_observed": {
+        "repo": "princeton-vl/DPVO",
+        "status": "observed",
+        "sha": "0ac95b656d1fda91c271d2a106460d19ad966fc7",
+        "url": "https://github.com/princeton-vl/DPVO/commit/0ac95b656d1fda91c271d2a106460d19ad966fc7",
+        "committed_at": "2026-09-20T04:58:30Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01DPVO",
+      "read_text_url": "https://papers.neurips.cc/paper_files/paper/2023/file/7ac484b0f1a1719ad5be9aa8c8455fbb-Paper-Conference.pdf",
+      "venue_track": "Main Conference Track"
+    },
+    {
+      "id": "IS01-BUNDLESDF",
+      "short_name": "BundleSDF",
+      "title": "BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects",
+      "authors": [
+        "Bowen Wen",
+        "Jonathan Tremblay",
+        "Valts Blukis",
+        "Stephen Tyree",
+        "Thomas Müller",
+        "Alex Evans",
+        "Dieter Fox",
+        "Jan Kautz",
+        "Stan Birchfield"
+      ],
+      "venue": "CVPR",
+      "year": 2023,
+      "group": "geometry",
+      "official_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Wen_BundleSDF_Neural_6-DoF_Tracking_and_3D_Reconstruction_of_Unknown_Objects_CVPR_2023_paper.html",
+      "paper_url": "https://arxiv.org/html/2303.14158v1",
+      "code_url": "https://github.com/NVlabs/BundleSDF",
+      "code_file_urls": [
+        "https://github.com/NVlabs/BundleSDF/blob/master/run_custom.py"
+      ],
+      "license_category": "restricted",
+      "license_summary": "NVIDIA 自定义许可限定非商用研究/评估；属于受限公开代码。",
+      "weights_status": "README 提供 LoFTR 和分割模型权重入口；未下载验证。XMem 在线分割未随库集成，须另行接入。",
+      "data_status": "对象场针对当前 RGB-D 视频在线优化；公开说明提供 HO3D 和示例数据入口。LoFTR/XMem 上游训练数据未全面审计。",
+      "resource_note": "作者附录 B 报告 i9-10980XE 与单 RTX 3090，在线线程约 10.2 Hz，后台对象场另行迭代；本轮未运行或测量。",
+      "reading_scope": [
+        "CVF 正式会议索引",
+        "作者项目页",
+        "arXiv v1 Introduction",
+        "Sec. 3 主要机制",
+        "Sec. 4.7 / Table 4",
+        "附录 B 计算资源",
+        "附录 F 失败与限制",
+        "官方 README、LICENSE.txt、运行入口"
+      ],
+      "paper_version_read": "arXiv:2303.14158v1 作者全文 HTML（含附录）；CVPR 2023 正式会场由 CVF 索引核验",
+      "mechanism": "在线位姿图与神经对象场借历史帧池互相修正，以紧凑视角记忆和混合 SDF 处理观测不可靠性。",
+      "inherited_ideas": [
+        "对象级 SLAM 和 BundleTrack 的多帧几何约束",
+        "神经 SDF 与多分辨率哈希编码",
+        "LoFTR 匹配和视频分割的预训练能力",
+        "联合估计、历史帧选择及不确定性处理的既有研究"
+      ],
+      "strongest_evidence": "Table 4 的对象场替换、紧凑记忆池及混合 SDF 消融，有助于区别机制收益与额外计算；位姿和重建指标分开评价。",
+      "limitation": "要求刚体和有效深度；多种干扰叠加、对称性和深度失效可导致失败。不能直接用于软组织；XMem 集成有缺口。迁移提问尚未验证。",
+      "role": "reference",
+      "local_run": "not_run",
+      "card_path": "papers/bundlesdf.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "restricted_source_reference",
+      "repo_head_observed": {
+        "repo": "NVlabs/BundleSDF",
+        "status": "observed",
+        "sha": "ffa67d425240b5b76d2e387a7dd3d3735a7cf1a1",
+        "url": "https://github.com/NVlabs/BundleSDF/commit/ffa67d425240b5b76d2e387a7dd3d3735a7cf1a1",
+        "committed_at": "2025-07-11T02:59:18Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01BUNDLESDF",
+      "read_text_url": "https://arxiv.org/html/2303.14158v1"
+    },
+    {
+      "id": "IS01-ANY6D",
+      "short_name": "Any6D",
+      "title": "Any6D: Model-free 6D Pose Estimation of Novel Objects",
+      "authors": [
+        "Taeyeop Lee",
+        "Bowen Wen",
+        "Minjun Kang",
+        "Gyuree Kang",
+        "In So Kweon",
+        "Kuk-Jin Yoon"
+      ],
+      "venue": "CVPR",
+      "year": 2025,
+      "group": "geometry",
+      "official_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Lee_Any6D_Model-free_6D_Pose_Estimation_of_Novel_Objects_CVPR_2025_paper.html",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Lee_Any6D_Model-free_6D_Pose_Estimation_of_Novel_Objects_CVPR_2025_paper.pdf",
+      "code_url": "https://github.com/taeyeopl/Any6D",
+      "code_file_urls": [
+        "https://github.com/taeyeopl/Any6D/blob/main/estimater.py",
+        "https://github.com/taeyeopl/Any6D/blob/main/run_demo.py"
+      ],
+      "license_category": "restricted",
+      "license_summary": "根许可限学术、个人及非商用研究教育；商业使用需另获授权，上游组件需分别核查。",
+      "weights_status": "官方 README 提供 FoundationPose、SAM2、InstantMesh 权重和预处理 anchor 结果入口；未下载或校验。",
+      "data_status": "官方仓库有 HO3D anchor/query 路径。论文多个数据集使用真值 masks；基础模型原始训练数据未全面审计。",
+      "resource_note": "适合从已发布权重检查尺寸/位姿接口；峰值显存、anchor 初始化和 query 延迟待测，不能据此推断上游模型重训成本。",
+      "reading_scope": [
+        "CVF 正式会议索引",
+        "正式 PDF Introduction",
+        "Sec. 3.1/3.2",
+        "Sec. 4.3 输入与真值掩码条件",
+        "Sec. 4.5 / Table 6",
+        "结论中的形状误差限制",
+        "官方 README、LICENSE、估计器源码局部"
+      ],
+      "paper_version_read": "CVPR 2025 正式论文 PDF，未逐页视觉检查",
+      "mechanism": "以完整生成形状补充低重叠观测，再联合修正尺度、轴向和位姿，将生成表示接入渲染比较。",
+      "inherited_ideas": [
+        "InstantMesh 图像到三维生成",
+        "FoundationPose 位姿细化和评分",
+        "公开实现中的 SAM2 分割",
+        "GigaPose 等图像到三维结合位姿估计的相关路线"
+      ],
+      "strongest_evidence": "Fig. 2 与 Table 6 对应粗尺度、细化、轴向对齐及形状对照；应与 Sec. 4.3 的真值 masks 设置一起解读。",
+      "limitation": "初始生成形状错误且未更新形状；真值掩码实验不代表完整系统可靠。医学迁移限于有独立实测验证的刚体研究，最近邻和强基线仍待查。",
+      "role": "reference",
+      "local_run": "not_run",
+      "card_path": "papers/any6d.md",
+      "checked_at": "2026-11-21",
+      "license_category_scope": "main_repository_code_only",
+      "publication_status": "official_main_conference_entry",
+      "code_status": "implementation_present_not_run",
+      "admission_tier": "restricted_source_reference",
+      "repo_head_observed": {
+        "repo": "taeyeopl/Any6D",
+        "status": "observed",
+        "sha": "80eb4866a1c96ecb18be18836aba4f4bd6e80e9e",
+        "url": "https://github.com/taeyeopl/Any6D/commit/80eb4866a1c96ecb18be18836aba4f4bd6e80e9e",
+        "committed_at": "2025-08-31T03:59:14Z"
+      },
+      "repo_head_note": "仅记录核验日默认分支提交；未证明该提交复现论文原始实验。",
+      "citation_key": "IS01ANY6D",
+      "read_text_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Lee_Any6D_Model-free_6D_Pose_Estimation_of_Novel_Objects_CVPR_2025_paper.pdf"
+    }
+  ]
+}
