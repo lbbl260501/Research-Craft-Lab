@@ -16,3 +16,5 @@
 - 长期大文件分层原则：先查 `docs/STORAGE_ARCHITECTURE.md`，原始 PDF 不拆成 49 MiB 后提交普通 Git；只在有权限、按需、有预算的专用二进制存储中保存原件。
 - PDF 页面/字节分卷脚本只在本地生成和校验；未获授权不得推送书籍原件或提取全文。查看 `storage/README.md`。
 - 教材进入 `knowledge/` 的必须是来源可追溯的原创知识提炼。自动抽取的文本只写 `local/`；数学公式和图表未核对时明确标记。参见 `docs/BOOK_DISTILLATION.md`。
+
+- 凡从 CV/机器人/ML 文献引入方法或提出论文贡献，先读 [方法谱系与创新性审查](docs/METHOD_GENEALOGY_PROTOCOL.md)，按照问题—数学—实现三条谱系识别原始作者与最近邻，使用 [方法谱系卡](templates/method_genealogy.md)。不能把成熟的均衡采样、信息矩阵/log-det 或鲁棒拟合改名当成原创；新颖性以可复现现象、假设差异和决定性对照为准。

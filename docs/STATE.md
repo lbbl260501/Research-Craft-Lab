@@ -44,3 +44,10 @@
 Google Drive 资料根目录及 Sources / Research Attachments / Release Archives 已建立；本轮没有迁移原始教材或新增云账户。Git LFS、Cloudflare R2、Backblaze B2 仍未配置，不能把方案文件当成已开通容量。
 
 旧 ZIP、旧配准讲义与 BMVC/基金文件尚未完成内容迁入审查；[MIGRATION](MIGRATION.md) 保留历史清单。已有文件标识可用于后续取回，不默认要求用户重新上传。
+
+## 2026-11-21：方法谱系与创新性前置审查
+
+- 新增 [方法谱系审查协议](METHOD_GENEALOGY_PROTOCOL.md)、[手术视觉位姿候选负面审查](../literature/method_lineages/surgical_pose_selection_audit.md)、[谱系卡模板](../templates/method_genealogy.md)。
+- 查得 DKM/RoMa 已采用 balanced sampling，机器人视觉里 IROS 2018 / T-RO 2020 已使用 log-det 选点；DyEndoVO、RVO-MIS 属直接手术位姿近邻。因此早前提出的 D-opt + 均衡采样 + MAGSAC++ 组合**尚无新颖性依据**。
+- iMED 的跨模型表格只能说明性能差异，不足以作匹配数量引起抖动的因果结论。下一步先控制匹配器、K、采样、估计器、相机参考姿态与时间同步，观察现象是否保留。尚未开展上述实验。
+- 新科研问题引入任何外部方法前，必须完成 G0 现象复现 / G1 技术源头 / G2 目标领域近邻 / G3 决定性实验四项门槛。现有六周期知识学习路线保持不变，手术视觉为当前研究候选，不反向收缩长期学科边界。
