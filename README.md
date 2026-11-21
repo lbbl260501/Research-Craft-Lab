@@ -4,6 +4,14 @@
 
 **知识积累 → 科研判断 → 论文、基金与个人成长。**
 
+## 当前进展：进入正文与研究设计（2026-11-21）
+
+[下一阶段计划](docs/NEXT_PHASE_PLAN.md) 已连接两篇知识正文、来源记录与一个研究设计练习。
+
+- [从测量到解释：正问题、反问题与可辨识性](knowledge/math_physical/inverse_problems/01_forward_inverse_identifiability.md)
+- [浓度不等于通量：从生化过程到可观测信号](knowledge/life_medicine/biochemistry/01_concentration_flux_observation.md)
+- [研究问题简报](research/questions/RQ-2026-001-observation-information.md) 与 [未执行的实验规格](research/experiments/EXP-2026-001-observation-design.md)
+
 ## 从这里开始
 
 1. 阅读 [建设总纲](docs/MASTER_PLAN.md) 与 [当前状态](docs/STATE.md)。
