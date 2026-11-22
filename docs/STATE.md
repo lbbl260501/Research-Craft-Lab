@@ -83,3 +83,12 @@ Google Drive 资料根目录及 Sources / Research Attachments / Release Archive
 - 本轮只作研究设计，没有运行模型、下载完整视频/权重、产生性能数字、验证单卡吞吐或开展实体实验；不需要用户现在批量下载或补交材料。
 - 文档验证：仓库现有检查已通过（UTF-8、入口、本地链接及全局来源索引）；候选章节的 12 个稳定 ID 与专题来源锚点单独核对。该检查不替代科学机制、实验结果或穷尽查新的验证。
 
+## 2026-11-22：手术视觉第三轮候选池（24 项）
+
+- 新增 [24 项手术视觉论文级候选](../research/idea_story/round03/SURGICAL_VISION_IDEA_POOL.md)，覆盖深度/几何、重建/配准、动态场景/SLAM、跟踪/分割、场景理解/基础模型、图像质量、机器人本体视觉。
+- 新增 [来源与近邻文献图谱](../research/idea_story/round03/SOURCES_AND_NEAR_NEIGHBORS.md) 与 [首轮筛选板](../research/idea_story/round03/SELECTION_BOARD.md)。
+- 本轮调整：不再以“避开已用模块”为选题原则。允许常规技术迁移、成熟组件融合和经典理论重新建模；必须明确新增问题条件/机制/目标/证据，不把组合本身当创新。
+- 初步建议并行摸底 SV03-02（光度残差可解释性）、SV03-05（面向配准的重建）、SV03-22（几何保真的图像复原）；同时保留 SV03-01、08、16 等不同风格候选。
+- 关键近邻：EndoDAV / EndoDA3 / MMIC-EndoDepth；BridgeSplat / End2Reg；Track2Map / Endo4DGSLAM；BRAIN / LiteTracker / ReSurgSAM2；SurgZSD / ProtoFlow / CAT-SG；SurgClean / LEMON / ATLAS-120k；2026 markerless surgical robot tracking。
+- 研究状态：所有候选均为 desk-research idea，尚未运行数据实验，未完成逐项方法谱系全文审查，不代表新颖性已确认。
+- 下一步：选择 3 个不同技术风格的候选，各完成最接近工作对照表、数据协议审查和一张可行性实验图；只保留最有证据的一项进入方法设计。
