@@ -68,6 +68,18 @@
 
 模板：[题组](../templates/problem_set.md)、[连续科研主线](../templates/research_track.md)。
 
+## 6A. 优先一套小型数据贯穿多题
+
+为降低资料成本与环境切换，医学影像生成题库指定[MSD Task05 Prostate](../literature/datasets/MSD_TASK05_PROSTATE.md)为**统一实操材料**，约240MB、T2与ADC双通道、前列腺区域mask和3D体数据；[跨专题题目映射](../problems/medical_image_generation/DATASET_PRACTICUM.md)。
+
+知识与题型范围仍要覆盖多模态生成、GAN、VAE、DDPM、Flow Matching、图像重建、3D和资源优化；单一数据不能完整替代真实CT/PET和MRI原始k-space研究。无法覆盖的题只用文献或合成教学数据，不强制另下载，也不虚构本数据的病灶或真实测量。
+
+按病例保持训练/验证/测试划分，记录通道、NIfTI空间信息、许可、原始标签定义、实际获取与使用状态。先做无需数据或CPU的题，任何模型训练可选。
+
+## 6B. 摘要不足时允许用户协助补全资料
+
+一篇论文只找到摘要时，不编造其损失公式、结构图、训练成本或实验细节。先寻找合法公开全文和附录；确因题目需要仍不可得时，按[证据协议](EVIDENCE_PROTOCOL.md#当资料只能读取到摘要或局部时)和[补全清单](../literature/MATERIAL_REQUESTS.md)记录，并向用户请求准确的、可合法使用的必要页段。资料不足不强行阻塞其他题。
+
 ## 7. 从刷题到论文的证据门槛
 
 | 阶段 | 可累积的研究资产 | 通过前需要回答 |

@@ -2,6 +2,13 @@
 
 更新：2026-11-24（Asia/Shanghai）。阶段：v3.2，题目驱动规范已确立，沿用既有四知识域与研究候选。
 
+## 2026-11-24：单一主数据集与按需材料补全
+
+- 将医学影像生成题库的默认实操数据明确为[MSD Task05 Prostate](../literature/datasets/MSD_TASK05_PROSTATE.md)：约240MB公开包、48个3D多参数MRI（32带训练区域标签、16无公开测试标签）、T2与ADC双通道，按MSD数据许可CC BY-SA 4.0使用。已核查官方资料但**尚未下载、核对原始dataset.json、运行数据或训练模型**。
+- [九专题统一练习映射](../problems/medical_image_generation/DATASET_PRACTICUM.md)：一套数据覆盖大部分需要真实影像的题型，CT/PET真实成像、病灶真值、真实k-space等仍需文献或玩具数据，不能以本数据冒充。
+- 按用户授权新增[材料不足时的请求协议](EVIDENCE_PROTOCOL.md#当资料只能读取到摘要或局部时)和[材料补全清单](../literature/MATERIAL_REQUESTS.md)。先合法检索可用论文全文，确需方法/公式/附录时可请求用户提供有权使用的指定章节或截图；当前不要求批量提交资料。
+- 本轮只做默认数据、题组映射和协作规则，不改变原72题广度，不创建研究track或决定论文切口，也没有新实验结果。
+
 ## 2026-11-24：医学影像生成广覆盖材料题库（新执行优先级）
 
 - 按用户最新要求，**先广泛材料和题目，不提前锁定论文切口**：新增[九专题72道分类题](../problems/medical_image_generation/README.md)，涵盖生成任务史、VAE/GAN、Diffusion、Flow Matching、条件生成与模态转换、生成式重建、2D/3D、评价与低资源技巧。

@@ -28,11 +28,21 @@
 - **想训练研究判断**：08；主要是材料、评价和反例。
 - **想用极少资源尝试实现**：09→03第8题→07第3题；优先计算量小的例子。
 
+## 统一实操数据：MSD Task05 Prostate
+
+第一阶段优先只用一套**约240MB**的多通道3D MRI作为共同材料，32例带标签训练病例含T2、ADC和前列腺区域mask。数学、历史和方法比较题仍依赖原始论文；无需从第一天下载多套数据。
+
+- [主数据集的准确说明、许可与可选下载](../../literature/datasets/MSD_TASK05_PROSTATE.md)
+- [九专题与统一数据集的练习映射](DATASET_PRACTICUM.md)
+- [资料不足时的补全清单](../../literature/MATERIAL_REQUESTS.md)
+
+当前只统一练习素材，不锁定医学影像生成的具体论文方向。原本涉及CT/PET真实测量、肿瘤病灶和k-space真实数据的题保留为资料分析/合成教学，不将这一数据假冒为跨模态全部真值。
+
 ## 资料与代码入口
 
 - [全局资料地图（27条出处）](../../literature/notes/20261124_medgen_resource_atlas.md)
 - [分级提示与示范解析](../../solutions/medical_image_generation/STARTER_HINTS.md)
-- 真实数据可选 [MedMNIST](https://medmnist.com/)、[MSD](https://medicaldecathlon.com/dataaws/)、[fastMRI](https://github.com/facebookresearch/fastmri)、[SynthRAD2025](https://synthrad2025.grand-challenge.org/data/)；**没有必须先下载的指定数据集**。
+- **默认**使用MSD Task05 Prostate练习；其他数据集仅保留为专门题目的备选资料，不要求批量获取。**没有必须马上下载的任务**。
 - 轻量代码可看 [Diffusers教程](https://huggingface.co/docs/diffusers/training/unconditional_training)；[旧MONAI生成范例](https://github.com/Project-MONAI/GenerativeModels)已归档，仅作教学阅读。
 
 ## 资源级别

@@ -12,6 +12,7 @@
 - [材料题库入口](problems/README.md) · [分级解答](solutions/README.md) · [连续科研主线](tracks/README.md)
 - [题组模板](templates/problem_set.md) · [研究主线模板](templates/research_track.md)
 - [首批学习材料：医学影像生成模型 · 9专题72题](problems/medical_image_generation/README.md)，[27条参考资料](literature/notes/20261124_medgen_resource_atlas.md)。
+- [统一主数据集：MSD Task05 Prostate，约240MB](literature/datasets/MSD_TASK05_PROSTATE.md)；[一套数据贯穿九专题的练习映射](problems/medical_image_generation/DATASET_PRACTICUM.md)。遇到只可读摘要且确有需要的论文材料，允许[按需请求用户补充](literature/MATERIAL_REQUESTS.md)。
 - **当前阶段**：先广泛读材料和分类刷题，暂不筛选论文切口或启动正式研究主线；题目编成不等于已经作答或完成实验。
 
 ## 历史进展：正文与研究设计（2026-11-21）

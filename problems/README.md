@@ -13,4 +13,4 @@
 - [医学影像生成模型：九专题、72道分类题](medical_image_generation/README.md)，含概率生成、VAE/GAN、Diffusion、Flow Matching、医学转换、成像反问题、三维结构、评价与低资源技巧。
 - [27条原始论文、综述、数据与工程资料](../literature/notes/20261124_medgen_resource_atlas.md)，每题均有材料和可核查的作答目标。
 
-**当前状态**：题目与资源索引已编写；尚未实际训练、作答或产生新论文成果。第一阶段只求广泛学习与方法熟练，不预先指定论文切口。
+**当前状态**：题目与资源索引已编写；尚未实际训练、作答或产生新论文成果。第一阶段只求广泛学习与方法熟练，不预先指定论文切口。实际影像练习优先复用[同一套约240MB的MSD Task05 Prostate数据](../literature/datasets/MSD_TASK05_PROSTATE.md)，而不是一次下载多套数据。
