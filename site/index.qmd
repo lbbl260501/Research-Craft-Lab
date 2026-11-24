@@ -8,7 +8,13 @@ title: "Research Craft Lab"
 
 ## 当前阶段
 
-v3.0 工程初始化。已建立规范、模板与资产入口；旧讲义尚待迁入，尚无本次研究结论和实验结果。
+题目驱动学习。正式学习页优先通过GitHub Markdown阅读：
+
+- [医学影像生成 · 第1课：任务谱系](https://github.com/lbbl260501/Research-Craft-Lab/blob/main/problems/medical_image_generation/lessons/01_task_taxonomy.md)
+- [医学影像生成 · 九专题72题](https://github.com/lbbl260501/Research-Craft-Lab/blob/main/problems/medical_image_generation/README.md)
+- [统一实操数据：MSD Task05 Prostate](https://github.com/lbbl260501/Research-Craft-Lab/blob/main/literature/datasets/MSD_TASK05_PROSTATE.md)
+
+本Quarto站点仍是骨架；本页更新不代表已运行Quarto渲染或部署GitHub Pages。
 
 - [知识与研究地图](map.qmd)
 - [工作方式](workflow.qmd)
