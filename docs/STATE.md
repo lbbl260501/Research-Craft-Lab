@@ -106,3 +106,9 @@ Google Drive 资料根目录及 Sources / Research Attachments / Release Archive
 - 按用户反馈，补充 [研究型综合教材编写规范](RESEARCH_SYNTHESIS_STANDARD.md)，在高保真提炼之外建立跨来源知识去重、数学结构抽象、方法族比较、知识依赖与覆盖审查。保留学科边界，不以论文数量或任意覆盖百分比作为验收。
 - 新建 [内窥镜视觉专题覆盖地图](../knowledge/biomedical_engineering/surgical_vision/RESEARCH_SYNTHESIS_MAP.md)，以十个模块作为待核验课程框架，附深度信息来源的综合示例与原始来源、核读范围。
 - 现有第一篇仅保留为待深化初稿；本轮未重写完整教材、未逐篇核读综述的全部引用，未运行实验、渲染或部署网站。下一步细化成像、匹配、深度的概念清单和来源矩阵，再据此编写正文。不要求用户立即补交资料。
+
+## 2026-11-24：论文三题研习法（PR #10 增补）
+
+- 按用户提出的三道题，新增 [命题、解题、论证研习法](PAPER_THREE_QUESTIONS.md) 与 [研习卡模板](../templates/paper_three_questions.md)，衔接知识综合、方法谱系和问题生成协议。采用逐步揭示训练；前台教材保持学科知识依赖组织。
+- 以 ECCV 2024 PPSNet 为示范，核读 ECVA PDF 的引言、相关工作、§3.1–3.3 可见段落、§4.2 表2–5 与局限。PDF 页面截图请求未成功，未进行视觉版面核查；前驱 LightDepth、Lichy、Depth Anything 仅按文内列明范围核读，未复现实验。
+- 本轮仅更新编写规范、模板与一个示范，不声称整个内窥镜专题已完成覆盖；PR #10 仍待合并，未发布网站。
