@@ -92,3 +92,12 @@ Google Drive 资料根目录及 Sources / Research Attachments / Release Archive
 - 关键近邻：EndoDAV / EndoDA3 / MMIC-EndoDepth；BridgeSplat / End2Reg；Track2Map / Endo4DGSLAM；BRAIN / LiteTracker / ReSurgSAM2；SurgZSD / ProtoFlow / CAT-SG；SurgClean / LEMON / ATLAS-120k；2026 markerless surgical robot tracking。
 - 研究状态：所有候选均为 desk-research idea，尚未运行数据实验，未完成逐项方法谱系全文审查，不代表新颖性已确认。
 - 下一步：选择 3 个不同技术风格的候选，各完成最接近工作对照表、数据协议审查和一张可行性实验图；只保留最有证据的一项进入方法设计。
+
+## 2026-11-24：内窥镜视觉知识正文第一单元
+
+- 按 `AGENTS.md`、`MASTER_PLAN.md`、`BOOK_DISTILLATION.md`、`NOTATION_REGISTRY.md` 和 `IDEA_DISCOVERY_PROTOCOL.md` 编写 [《内窥镜视觉的成像基础：从空间投影到可校准观测》](../knowledge/biomedical_engineering/surgical_vision/01_endoscopic_imaging_foundations.md)。
+- 正文按对象与观测系统 → 针孔投影 → 单像素反投影射线 → 坐标变换 → 镜头畸变 → 光照/反射/相机响应 → 几何与光度标定 → 后续任务依赖递进；包含推导动机、变量单位、坐标方向、适用条件、三个练习及核对答案。
+- 新增 [来源与证据记录](../literature/notes/20261124_endoscopic_imaging_foundations.md)，并更新 source_index.csv、references.bib 和生医工知识入口。网页核读包括 Modrzejewski 2020 光度标定摘要、EndoMapper 光度标定小节与模型式、Melo 2012 内窥镜畸变标定摘要、斜视内窥镜标定研究的摘要/方法说明，以及 2024/2026 两篇综述摘要。未将摘要核读写成全文精读。
+- 本文的针孔投影、坐标变换、畸变形式与简化反射模型为经典理论的原创教学推导；明确区分理想模型与内窥镜真实成像条件。公式已作符号、维度和单位检查。
+- 未执行设备标定、数据集下载、模型训练或医学实验；未完成图示制作、Quarto/PDF 渲染和最终排版验收。当前状态为 source-checked-draft。
+- 下一篇按递进关系写《内窥镜视觉中的几何推断》：从反投影射线开始，推导双目视差、极线约束、三角化，再引入PnP与Bundle Adjustment；不提前罗列网络。
