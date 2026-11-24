@@ -351,11 +351,11 @@ $$
 
 光度监督的成立需要正确对应、可见性和适当的成像模型。Monodepth2（ICCV 2019）采用最小重投影损失与自动掩膜，减少部分遮挡和运动假设不满足的像素对训练的影响。[9] 这类策略试图从现有观测中筛选有效约束；在内窥镜视频中，还必须考虑相机光源运动带来的外观变化。若所有可见视角都存在相似的光度偏差，仅在多个源帧之间选择较小残差，并不能保证正确深度获得较小损失。
 
-沿着修正观测模型的方向，MonoPCC（MedIA 2025）通过光度不变的循环约束处理亮度波动；DeLightMono（AAAI 2026）则建立照明、反射与深度的分解模型，并对这些分量进行联合优化。[16,17] 两者分别从一致性关系和潜在变量建模入手，而非单纯增加同一种光度损失的权重。针对光度损失的弱敏感性，DECL（IEEE JBHI 2026）研究预测方差抑制及残差校准：通过多个深度假设的方差约束减少预测波动，再利用条件扩散模型细化深度先验。[18] 这种研究与照明补偿的区别在于，其直接对象是深度预测误差，而不仅是图像亮度的变化。
+沿着修正观测模型的方向，MonoPCC（MedIA 2025）通过光度不变的循环约束处理亮度波动；DeLightMono（AAAI 2026）则建立照明、反射与深度的分解模型，并对这些分量进行联合优化。[10,11] 两者分别从一致性关系和潜在变量建模入手，而非单纯增加同一种光度损失的权重。针对光度损失的弱敏感性，DECL（IEEE JBHI 2026）研究预测方差抑制及残差校准：通过多个深度假设的方差约束减少预测波动，再利用条件扩散模型细化深度先验。[12] 这种研究与照明补偿的区别在于，其直接对象是深度预测误差，而不仅是图像亮度的变化。
 
-另一条路线并不试图完全消除近场照明的影响，而是直接利用这种影响推断空间结构。LightDepth（ICCV 2023）从单张内窥镜图像预测深度与反射率，由深度估计表面法向，再根据光照衰减合成图像，以实际观测与合成图像之间的差异形成自监督。[10] 其特点是在不依赖跨帧重投影的情况下，利用同一幅图像中的照明信息构造物理一致性。
+另一条路线并不试图完全消除近场照明的影响，而是直接利用这种影响推断空间结构。LightDepth（ICCV 2023）从单张内窥镜图像预测深度与反射率，由深度估计表面法向，再根据光照衰减合成图像，以实际观测与合成图像之间的差异形成自监督。[13] 其特点是在不依赖跨帧重投影的情况下，利用同一幅图像中的照明信息构造物理一致性。
 
-PPSNet（ECCV 2024）将类似的近场明暗关系表示为逐像素明暗场，并用于监督、深度细化与教师—学生迁移。[11] 这使物理知识不再局限于损失函数，而可以参与中间表示及推断过程。相同的物理规律可以用于构造特征、约束表示、生成学习信号或细化预测；其具体价值应由它能够补充的约束以及它与其他信息来源的关系决定。
+Lichy 等（CVPR 2022）在近场光度立体研究中以当前深度计算逐像素的光照方向和衰减，将其用于下一尺度的表面法向估计。[14] PPSNet（ECCV 2024）继承这一照明表示，将其构造成逐像素明暗场，并用于监督、深度细化与教师—学生迁移。[15] 两者的观测条件不同：前者研究多幅不同照明条件下的图像，后者主要针对内窥镜单目深度预测。 这使物理知识不再局限于损失函数，而可以参与中间表示及推断过程。相同的物理规律可以用于构造特征、约束表示、生成学习信号或细化预测；其具体价值应由它能够补充的约束以及它与其他信息来源的关系决定。
 
 考虑其中相关性监督的一个数学性质。在光源与光心完全同位的理想点光源模型中，若全部深度乘以常数 $\alpha>0$、表面法向不变，则逐像素明暗场 $S(D)$ 的整体缩放关系为
 
@@ -370,9 +370,9 @@ $$
 =\operatorname{corr}(I,S(D)).
 $$
 
-在这些简化条件下，单独的相关性损失不能消除整体深度尺度歧义。这是由相关系数的数学性质得到的推论，而非对 PPSNet 完整系统的性能结论；完整方法还利用深度监督、教师预测和其他先验。[11] 如果光源位置与相机中心存在不可忽略的偏移，或可见性与有效像素集合随缩放改变，上述不变性也需要重新分析。
+在这些简化条件下，单独的相关性损失不能消除整体深度尺度歧义。这是由相关系数的数学性质得到的推论，而非对 PPSNet 完整系统的性能结论；完整方法还利用深度监督、教师预测和其他先验。[15] 如果光源位置与相机中心存在不可忽略的偏移，或可见性与有效像素集合随缩放改变，上述不变性也需要重新分析。
 
-基础模型的引入为这些研究增加了另一种信息来源：大规模训练所得的统计先验。Depth Anything V2 利用合成数据、教师模型与真实图像伪标签扩大单目深度学习的训练基础，并可进一步适配米制深度预测。[12] EndoDAV 则针对内窥镜视频中深度的时空一致性进行迁移与适配。[13] 统计先验能够补足弱观测条件下的预测能力，但并不自动保证物理尺度、跨设备稳定性和动态测量准确性；这些性质必须分别验证。
+基础模型的引入为这些研究增加了另一种信息来源：大规模训练所得的统计先验。Depth Anything V2 利用合成数据、教师模型与真实图像伪标签扩大单目深度学习的训练基础，并可进一步适配米制深度预测。[16] EndoDAV 则针对内窥镜视频中深度的时空一致性进行迁移与适配。[17] 统计先验能够补足弱观测条件下的预测能力，但并不自动保证物理尺度、跨设备稳定性和动态测量准确性；这些性质必须分别验证。
 
 由此可形成一个具体的研究问题：当光度监督受到成像干扰时，究竟应当修正原有观测模型、降低无效观测的影响，还是利用照明所包含的额外信息？这些方向并不互斥，也不要求所有算法组件从未出现。不同设计对应不同的观测假设和证据要求，其适用性应在相同任务条件下比较。
 
@@ -390,9 +390,9 @@ $$
 
 上述分析也决定了论文应当组织何种证据。若研究主张是光照条件破坏了已有监督，首先需要显示条件改变如何影响损失响应，再比较相应的校正机制；若主张是照明信息可以提高深度估计，则需要在控制骨干、训练数据和模型容量的条件下说明该信息的额外价值。二者的研究对象相近，但前者强调估计前提的失效，后者强调可利用信息的增加。仅凭最终深度误差下降，不能同时证明两种机制。
 
-PPSNet 的实验区分了明暗监督、预测细化和迁移等设计，这种分项比较可以检验各组件是否带来收益。不过其 Table 2 中仅加入监督损失的配置在 AbsRel 上略优于完整教师配置，而完整配置的 RMSE 更低。[11] 这说明不同误差指标可能体现不同性质的改进，组合方法不应被描述成在所有指标上均具有单调收益。若要进一步解释物理线索为何产生效果，则需要考察其在不同照明、纹理和几何条件下的作用，而不仅是比较是否启用了某个组件。
+PPSNet 的实验区分了明暗监督、预测细化和迁移等设计，这种分项比较可以检验各组件是否带来收益。不过其 Table 2 中仅加入监督损失的配置在 AbsRel 上略优于完整教师配置，而完整配置的 RMSE 更低。[15] 这说明不同误差指标可能体现不同性质的改进，组合方法不应被描述成在所有指标上均具有单调收益。若要进一步解释物理线索为何产生效果，则需要考察其在不同照明、纹理和几何条件下的作用，而不仅是比较是否启用了某个组件。
 
-数据本身也限定了这些主张可以得到怎样的支持。EndoMapper 提供真实临床流程及标定资料，但真实视频不能自动提供独立的逐像素深度参考。[4] C3VDv2 通过已知几何的硅胶结肠体模建立丰富的定量参考；其加入污染物的序列仍采用清洁模型生成参考几何，非刚性形变序列没有逐像素深度真值。[14] 因此，在污染物表面或真实组织变形的评价中，必须先确认待测对象与参考数据的定义是否一致。DRENDS 则提供动态体模及离体组织的同步立体视频与 ToF 点云，其参考深度处理包含时空滤波和视角变换。[15] 对快速、小幅组织运动的研究，应将滤波可能造成的响应变化纳入验证，而不能直接把处理后的参考序列当作无限精度的瞬时测量。
+数据本身也限定了这些主张可以得到怎样的支持。EndoMapper 提供真实临床流程及标定资料，但真实视频不能自动提供独立的逐像素深度参考。[4] C3VDv2 通过已知几何的硅胶结肠体模建立丰富的定量参考；其加入污染物的序列仍采用清洁模型生成参考几何，非刚性形变序列没有逐像素深度真值。[18] 因此，在污染物表面或真实组织变形的评价中，必须先确认待测对象与参考数据的定义是否一致。DRENDS 则提供动态体模及离体组织的同步立体视频与 ToF 点云，其参考深度处理包含时空滤波和视角变换。[19] 对快速、小幅组织运动的研究，应将滤波可能造成的响应变化纳入验证，而不能直接把处理后的参考序列当作无限精度的瞬时测量。
 
 空间重建、动态感知与导航的共同基础，是在明确的成像条件下建立可靠的观测对应。针孔几何限定了单次投影能够提供的信息，光度模型揭示了像素强度所包含的其他线索，而多视角约束、学习先验和主动观测则以不同方式补充这些信息。对于一个新的视觉任务，真正需要确定的是目标变量、可获得的独立约束及其误差边界。其余方法选择建立在这一认识之上。
 
@@ -416,20 +416,22 @@ PPSNet 的实验区分了明暗监督、预测细化和迁移等设计，这种�
 
 [9] Godard, C., et al. Digging into self-supervised monocular depth estimation. ICCV, 2019. [论文](https://openaccess.thecvf.com/content_ICCV_2019/html/Godard_Digging_Into_Self-Supervised_Monocular_Depth_Estimation_ICCV_2019_paper.html)。
 
-[10] Rodríguez-Puigvert, J., et al. LightDepth: Single-view depth self-supervision from illumination decline. ICCV, 2023. [论文](https://openaccess.thecvf.com/content/ICCV2023/html/Rodriguez-Puigvert_LightDepth_Single-View_Depth_Self-Supervision_from_Illumination_Decline_ICCV_2023_paper.html)。
+[10] Wang, Z., et al. MonoPCC: Photometric-invariant cycle constraint for monocular depth estimation of endoscopic images. *Medical Image Analysis*, 102, 103534, 2025. [DOI](https://doi.org/10.1016/j.media.2025.103534)。
 
-[11] Paruchuri, A., et al. Leveraging near-field lighting for monocular depth estimation from endoscopy videos. ECCV, 2024. [论文](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/4784_ECCV_2024_paper.php)。
+[11] Ou, M., et al. DeLightMono: Enhancing self-supervised monocular depth estimation in endoscopy by decoupling uneven illumination. AAAI, 2026. [DOI](https://doi.org/10.1609/aaai.v40i10.37766)。
 
-[12] Yang, L., et al. Depth Anything V2. NeurIPS, 2024. [项目](https://depth-anything-v2.github.io/)。
+[12] Lu, D., et al. Beyond photometric consistency: Addressing loss insensitivity to depth noise in endoscopic estimation via error calibration. *IEEE JBHI*, early access, 2026. [DOI](https://doi.org/10.1109/JBHI.2026.3729759)。
 
-[13] Zhou, Z., et al. EndoDAV: Depth Any Video in Endoscopy with Spatiotemporal Accuracy. MICCAI, 2025. [论文](https://papers.miccai.org/miccai-2025/0288-Paper1355.html)。
+[13] Rodríguez-Puigvert, J., et al. LightDepth: Single-view depth self-supervision from illumination decline. ICCV, 2023. [论文](https://openaccess.thecvf.com/content/ICCV2023/html/Rodriguez-Puigvert_LightDepth_Single-View_Depth_Self-Supervision_from_Illumination_Decline_ICCV_2023_paper.html)。
 
-[14] Golhar, M. V., et al. C3VDv2 - Colonoscopy 3D video dataset with enhanced realism. *Scientific Data*, 2026. [DOI](https://doi.org/10.1038/s41597-026-07471-1)。
+[14] Lichy, D., Sengupta, S., Jacobs, D. W. Fast light-weight near-field photometric stereo. CVPR, 2022. [DOI](https://doi.org/10.1109/CVPR52688.2022.01228)。
 
-[15] Loza-Galindo, G., et al. A dataset for depth in robotic endoscopy with dynamic scenarios (DRENDS). *Scientific Data*, 2026. [DOI](https://doi.org/10.1038/s41597-026-07775-2)。
+[15] Paruchuri, A., et al. Leveraging near-field lighting for monocular depth estimation from endoscopy videos. ECCV, 2024. [论文](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/4784_ECCV_2024_paper.php)。
 
-[16] Wang, Z., et al. MonoPCC: Photometric-invariant cycle constraint for monocular depth estimation of endoscopic images. *Medical Image Analysis*, 102, 103534, 2025. [DOI](https://doi.org/10.1016/j.media.2025.103534)。
+[16] Yang, L., et al. Depth Anything V2. NeurIPS, 2024. [项目](https://depth-anything-v2.github.io/)。
 
-[17] Ou, M., et al. DeLightMono: Enhancing self-supervised monocular depth estimation in endoscopy by decoupling uneven illumination. AAAI, 2026. [DOI](https://doi.org/10.1609/aaai.v40i10.37766)。
+[17] Zhou, Z., et al. EndoDAV: Depth Any Video in Endoscopy with Spatiotemporal Accuracy. MICCAI, 2025. [论文](https://papers.miccai.org/miccai-2025/0288-Paper1355.html)。
 
-[18] Lu, D., et al. Beyond photometric consistency: Addressing loss insensitivity to depth noise in endoscopic estimation via error calibration. *IEEE JBHI*, early access, 2026. [DOI](https://doi.org/10.1109/JBHI.2026.3729759)。
+[18] Golhar, M. V., et al. C3VDv2 - Colonoscopy 3D video dataset with enhanced realism. *Scientific Data*, 2026. [DOI](https://doi.org/10.1038/s41597-026-07471-1)。
+
+[19] Loza-Galindo, G., et al. A dataset for depth in robotic endoscopy with dynamic scenarios (DRENDS). *Scientific Data*, 2026. [DOI](https://doi.org/10.1038/s41597-026-07775-2)。
