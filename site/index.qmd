@@ -15,8 +15,8 @@ subtitle: "从知识积累，到科研判断，再到论文与基金"
 <div class="card-grid">
   <a class="feature-card" href="articles/01_endoscopic_imaging_foundations.qmd">
     <div class="card-index">01 / KNOWLEDGE</div>
-    <h3>内窥镜视觉的成像基础</h3>
-    <p>从三维空间点到二维像素，理解投影、坐标变换、镜头畸变与光度成像。</p>
+    <h3>内窥镜视觉研究导论（一）</h3>
+    <p>由观测模型和投影几何，理解标定、可辨识性、近场照明与学习监督。</p>
     <span>进入阅读 →</span>
   </a>
   <a class="feature-card" href="map.qmd">
