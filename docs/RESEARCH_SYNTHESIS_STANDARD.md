@@ -65,3 +65,7 @@
 - Barfoot, State Estimation for Robotics, 2nd ed., 2024：[出版社内容](https://doi.org/10.1017/9781009299909)，核对全书介绍、Part I 及若干章节简介，非全书精读。
 - Schmidt et al., Tracking and mapping in medical computer vision: A review, MedIA 2024：[DOI](https://doi.org/10.1016/j.media.2024.103131)，摘要和可见综述方法段落；作者报告纳入515篇，非本项目逐篇核读。
 - Ba et al., A Survey of Artificial Intelligence in Endoscopic Surgery Workflow: From Perception to Surgical Support, IJCAI 2026：[正式论文页](https://ijcai.org/proceedings/2026/862)，核对摘要、引言、场景理解段落和结语。其四阶段框架用于查漏补缺，而非直接照搬。
+
+## 7. 论文作为三题科研试卷
+
+按 [命题—解题—论证三题研习法](PAPER_THREE_QUESTIONS.md) 和 [研习卡模板](../templates/paper_three_questions.md) 组织论文后台研读：从已有研究恢复问题构造，追溯理论与方法并构造解法，再分析叙述和验证。跨论文抽象的三类范式回写正文及研究方法资产；不把前台教材改成按论文排列的摘要集。
