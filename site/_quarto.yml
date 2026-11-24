@@ -4,18 +4,48 @@ project:
 
 website:
   title: "Research Craft Lab"
+  description: "面向生物医学工程研究者的长期科研成长与科研产出体系"
+  site-url: ""
   navbar:
+    pinned: true
+    background: "#153f4f"
+    foreground: "#ffffff"
     left:
       - href: index.qmd
         text: 首页
       - href: map.qmd
-        text: 知识与研究地图
+        text: 知识地图
+      - href: articles/01_endoscopic_imaging_foundations.qmd
+        text: 第一篇
       - href: workflow.qmd
-        text: 工作方式
+        text: 建设原则
+    right:
+      - icon: github
+        href: https://github.com/lbbl260501/Research-Craft-Lab
+        aria-label: GitHub repository
+  sidebar:
+    style: docked
+    background: "#f5f7f7"
+    search: true
+    contents:
+      - section: "医学影像与生物医学工程"
+        contents:
+          - text: "内窥镜视觉"
+            href: map.qmd
+          - text: "01 · 成像基础"
+            href: articles/01_endoscopic_imaging_foundations.qmd
+  page-footer:
+    left: "Research Craft Lab · Knowledge for Research"
+    right: "医学影像与生物医学工程"
 
 format:
   html:
     lang: zh
+    theme:
+      light: [cosmo, styles.css]
     toc: true
-    theme: cosmo
-    css: styles.css
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    code-copy: true
+    link-external-newwindow: true
