@@ -48,3 +48,45 @@
 - EndoDAV, MICCAI 2025：[官方摘要](https://papers.miccai.org/miccai-2025/0288-Paper1355.html)。
 
 下一步：建立 01–03 的细化概念清单和原始来源矩阵；按实际核读范围补齐正文。暂不需要用户批量下载资料。用户可重点评价知识密度、递进性和能否据此理解未读论文。
+
+## 跨论文综合索引：第一批示范
+
+依据 [统一编写规范 §7](../../../docs/RESEARCH_SYNTHESIS_STANDARD.md)。这是五篇代表性研究的初步机制归并，不是整个手术视觉领域的覆盖结论；表中归类属于本项目教学重构，不能视为作者的真实私人构思或文献完整谱系。
+
+| 论文 | 命题主线 | 解题机制 | 验证组织线索 | 主要知识落点 |
+| --- | --- | --- | --- | --- |
+| Monodepth2, ICCV 2019 | P-INFO-VALID：已有监督何时可信 | S-OBS-SELECT：选择/屏蔽重投影证据 | V-COMP：分别评估新增设计；KITTI 任务评价 | 03 深度；10 评价 |
+| LightDepth, ICCV 2023 | P-INFO-NEW：从特殊成像获得额外约束 | S-PHYS-SUP：光照衰减构造单视图监督 | 对比深度监督方式与估计表现；细节待查 | 01 成像；03 深度 |
+| PPSNet, ECCV 2024 | P-INFO-NEW：利用内窥镜光度先验 | S-PHYS-SUP；S-REP-REFINE：同一物理表示用于训练与细化 | V-COMP：监督、细化和迁移拆解；体模定量与临床定性分开 | 01 成像；03 深度；08 迁移 |
+| End2Reg, MICCAI 2026 | P-TASK-ALIGN：中间表示服务最终任务 | S-TASK-OBJ：直接以配准目标引导分割 | 终端误差和端到端消融；独立协议待查 | 09 空间导航 |
+| LightGlue, ICCV 2023 | P-RESOURCE：计算投入匹配样本难度 | S-ADAPT-COMP：自适应计算 | 速度—准确率比较；细节待查 | 02 对应；10 效率 |
+
+**跨论文范式条目（首批非穷尽，状态按实际来源更新）：**
+
+| ID | 共通思想 | 条件与变体 | 主讲位置/状态 |
+| --- | --- | --- | --- |
+| P-INFO-NEW | 将领域特殊性中尚未利用的信息变成有效约束 | LightDepth / PPSNet：近场照明；并非所有照明变化都有可辨识的几何解释 | 01/03：主讲 03；两篇来源定位 |
+| S-PHYS-SUP | 从可计算的正向成像模型构造监督或一致性 | 可在图像、物理中间表示或特征上施加；必须检查干扰参数、可见性、尺度和先验 | 03；两个以上实例定位，进一步方法比较待完成 |
+| S-OBS-SELECT | 当残差受无效观测污染时，按有效性选择约束 | Monodepth2 的重投影与自动掩膜；与鲁棒权重/可见性推断等并行机制待对照 | 03；候选 |
+| P-TASK-ALIGN / S-TASK-OBJ | 中间表示的最优性取决于最终任务 | End2Reg 为分割与配准的实例；需补其他代表工作和失效边界 | 09；候选 |
+| P-RESOURCE / S-ADAPT-COMP | 根据样本或状态的需求分配有限计算 | LightGlue 为特征匹配实例；需要对照其他计算分配机制 | 02；候选 |
+| V-COMP | 组合方案的增益需要分解为各项干预和交互 | Monodepth2/PPSNet 的组件比较；消融并不自动排除替代机制 | 10/科学论证；例子已定位 |
+
+这些 ID 是示范性分类标签；不同轴不必一一对应。共同数学理论在已有反问题、优化、几何和机器学习单元完整建立，不在每个医学案例重复推导。
+
+### 编写样例：从成像模型到学习监督
+
+深度估计的困难不仅在于缺少标签，更在于单目投影本身不能提供独立的深度约束。设待估计状态为 x，干扰参数为 eta，观测为 y，则可以写作 y=H(x,eta)+epsilon。若有可利用的成像模型，就能够根据预测状态生成预期观测，并将其与实际观测比较。关键不是一定采用光度损失，而是这个比较能否在给定条件下约束目标变量。
+
+跨帧重投影主要利用场景运动与相机视角之间的几何关系。在部分像素不可见或运动假设失效时，可以通过有效性选择降低不可靠监督的影响；Monodepth2 的最小重投影与自动掩膜属于这一类设计。近场照明则利用另一种信息：在给定反射率、表面朝向、光源和相机响应条件下，距离影响亮度。LightDepth 将这一关系用于单视图自监督；PPSNet 又将逐像素明暗表示用于监督、预测细化与迁移。因此，同一成像规律可进入学习系统的不同位置，但监督来源与实现方式不可混为同一个分类维度。
+
+这一共同结构启发两类不同的研究问题：已有观测中还有什么信息没有被利用？已被利用的观测在什么条件下不再能提供有效约束？前者可能要求新的观测表示，后者可能要求选择性监督或更恰当的成像模型。两种问题既可各自成立，也可结合。验证时不能只看总深度误差；应区分信息是否有效、监督设计是否必要、对照是否控制了骨干与数据，以及结果能否扩展到新分布。普通消融是必要证据之一，不是机制证明的充分条件。
+
+本样例只使用可追溯的共同原理和已定位方法，未声明完成自监督深度估计全部方法谱系、数学推导或实验审查。
+
+来源与本轮核读范围：
+- [Monodepth2](https://openaccess.thecvf.com/content_ICCV_2019/html/Godard_Digging_Into_Self-Supervised_Monocular_Depth_Estimation_ICCV_2019_paper.html)：官方摘要，含三项改进与分项验证说明。
+- [LightDepth](https://openaccess.thecvf.com/content/ICCV2023/html/Rodriguez-Puigvert_LightDepth_Single-View_Depth_Self-Supervision_from_Illumination_Decline_ICCV_2023_paper.html)：官方摘要。
+- [PPSNet](https://pmc.ncbi.nlm.nih.gov/articles/PMC12994385/)：摘要与可见贡献段落；既有三题研习示范保留之前核读记录。
+- [End2Reg](https://papers.miccai.org/miccai-2026/0345-Paper1921.html)：官方摘要。
+- [LightGlue](https://openaccess.thecvf.com/content/ICCV2023/html/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.html)：官方摘要。
