@@ -8,7 +8,7 @@
 
 | 模块 | 核心对象与知识 | 主要方法族与比较 | 状态 |
 | --- | --- | --- | --- |
-| 01 观测与成像 | 相机、投影、射线、镜头、照明、反射、标定、采样与可见性 | 针孔、广角模型、几何与光度标定 | 已有初稿；待综合核读 |
+| 01 观测与成像 | 相机、投影、射线、镜头、照明、反射、标定、采样与可见性 | 针孔、广角模型、几何与光度标定 | 已重写综合正文；专题覆盖仍待审查 |
 | 02 对应与匹配 | 特征、描述子、相似度、对应、极线约束、遮挡 | 局部特征、学习匹配、立体匹配、鲁棒估计 | 待建设 |
 | 03 深度与三维推断 | 深度、视差、尺度、三角化、几何退化、监督 | 双目、多视角、主动深度、单目学习、光度推断、监督与自监督 | 待建设 |
 | 04 位姿与静态地图 | 变换、相机轨迹、三维结构、状态和地图 | PnP、ICP、VO、SfM、BA、SLAM、重定位 | 待建设 |
@@ -19,7 +19,7 @@
 | 09 空间导航接口 | 患者与机器人坐标、位姿、配准与导航目标 | 手眼标定、跨模态配准、状态估计、视觉伺服接口 | 待建设 |
 | 10 可靠性、数据与验证 | 可辨识性、不确定性、评价协议、实时性 | 误差传播、失败检测、主动观测、数据与仿真验证 | 待建设；独立理论链接 |
 
-不追求每篇包含全部知识；专题总体应有递进深度和明确的覆盖边界。每个模块可由若干完整知识正文组成。优先从 [现有成像基础](01_endoscopic_imaging_foundations.md) 深化，再进入匹配和深度；一般性的反问题理论见 [已有反问题单元](../../math_physical/inverse_problems/01_forward_inverse_identifiability.md)。
+不追求每篇包含全部知识；专题总体应有递进深度和明确的覆盖边界。每个模块可由若干完整知识正文组成。从 [观测模型与几何可辨识性](01_endoscopic_imaging_foundations.md) 深化，再进入匹配和深度；一般性的反问题理论见 [已有反问题单元](../../math_physical/inverse_problems/01_forward_inverse_identifiability.md)。
 
 ## 综合示例：深度从何处获得信息？
 
@@ -90,3 +90,6 @@
 - [PPSNet](https://pmc.ncbi.nlm.nih.gov/articles/PMC12994385/)：摘要与可见贡献段落；既有三题研习示范保留之前核读记录。
 - [End2Reg](https://papers.miccai.org/miccai-2026/0345-Paper1921.html)：官方摘要。
 - [LightGlue](https://openaccess.thecvf.com/content/ICCV2023/html/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.html)：官方摘要。
+
+
+本轮全文重写与叙事、方法、证据归并见 [来源与后台编研记录](../../../literature/notes/20261124_endoscopic_imaging_foundations.md)。覆盖状态不因正文完成而自动提升。
