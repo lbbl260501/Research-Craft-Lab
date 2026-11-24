@@ -17,6 +17,6 @@ title: "知识与研究地图"
 
 ### 内窥镜视觉
 
-- [01 · 成像基础：从空间投影到可校准观测](articles/01_endoscopic_imaging_foundations.qmd)
+- [01 · 观测模型与几何可辨识性](articles/01_endoscopic_imaging_foundations.qmd)
 
 后续单元按知识依赖推进：几何推断 → 动态组织与场景运动 → 手术对象与场景理解 → 手术空间智能。
