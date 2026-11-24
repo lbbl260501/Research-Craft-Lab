@@ -2,9 +2,18 @@
 
 面向生物医学工程研究者的长期科研成长与科研产出体系。
 
-**知识积累 → 科研判断 → 论文、基金与个人成长。**
+**问题与材料 → 主动求解与验证 → 科研判断 → 论文、基金与个人成长。**
 
-## 当前进展：进入正文与研究设计（2026-11-21）
+## 当前默认工作流：题目驱动（2026-11-24）
+
+新工作以**材料题组为主体**：给出可追溯的论文、教材章节、数据或实验现象，再用基础、方法、材料综合与开放科研题驱动学习；通过分级提示和可核查产物逐步推进项目。不再要求先编写完整连续教材。已有知识讲义、文献卡、研究问题与实验规格全部保留。
+
+- [核心协议：题目驱动的科研学习与研究产出](docs/PROBLEM_DRIVEN_LEARNING.md)
+- [材料题库入口](problems/README.md) · [分级解答](solutions/README.md) · [连续科研主线](tracks/README.md)
+- [题组模板](templates/problem_set.md) · [研究主线模板](templates/research_track.md)
+- **状态**：规则与入口已建立；实际题组、实验结果和新论文成果尚未因此产生。
+
+## 历史进展：正文与研究设计（2026-11-21）
 
 [下一阶段计划](docs/NEXT_PHASE_PLAN.md) 已连接两篇知识正文、来源记录与一个研究设计练习。
 
@@ -14,7 +23,7 @@
 
 ## 从这里开始
 
-1. 阅读 [建设总纲](docs/MASTER_PLAN.md) 与 [当前状态](docs/STATE.md)。
+1. 阅读 [建设总纲](docs/MASTER_PLAN.md)、[题目驱动协议](docs/PROBLEM_DRIVEN_LEARNING.md) 与 [当前状态](docs/STATE.md)。
 2. 按 [知识版图](docs/KNOWLEDGE_SCOPE.md) 保存知识，按 [科研流程](docs/RESEARCH_PIPELINE.md) 推进具体研究。
 3. 使用 [模板目录](templates/README.md) 创建问题、文献、实验、论文或基金记录。
 4. 修改后运行 `python scripts/check_repo.py`，更新状态并提交 Git。
@@ -23,6 +32,9 @@
 
 | 路径 | 用途 |
 | --- | --- |
+| [problems](problems/README.md) | 默认前台：材料、分类题组和综合问题 |
+| [solutions](solutions/README.md) | 分级提示、参考答案、评分与反馈 |
+| [tracks](tracks/README.md) | 贯通多个题组的科研项目训练 |
 | [knowledge](knowledge/README.md) | 数学与物质科学、生命科学与医学、计算与智能方法、医学影像与生医工 |
 | [literature](literature/README.md) | 书目、实际核读范围、原文位置与证据 |
 | [research](research/README.md) | 科学问题、实验设计与真实结果、论文、基金 |

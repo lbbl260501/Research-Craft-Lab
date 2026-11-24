@@ -1,6 +1,15 @@
 # 当前状态
 
-更新：2026-11-22（Asia/Shanghai）。阶段：v3.1，连续正文与研究设计建设；手术视觉扩展为多入口候选池。
+更新：2026-11-24（Asia/Shanghai）。阶段：v3.2，题目驱动规范已确立，沿用既有四知识域与研究候选。
+
+## 2026-11-24：工作模式修订（规则落地，不等于题库建成）
+
+- 将 [题目驱动学习与研究产出协议](PROBLEM_DRIVEN_LEARNING.md) 作为新增教研工作的默认规则：真实材料与具体题目优先，教材/论文/数据按需参考；分级提示与答案分离；保留前置知识和方法族索引。
+- 允许分类题组及连续科研主线同时建设。论文后台可拆“命题—解题—论证”三题，再跨论文综合整理；前台采用研究史、科学命题、数理方法、实验验证、语言叙事和规范审查等差异化题型。
+- 新增 [题库入口](../problems/README.md)、[连续研究轨道入口](../tracks/README.md)、[分级解答入口](../solutions/README.md) 以及两份 [题组](../templates/problem_set.md)、[科研主线](../templates/research_track.md) 模板。
+- **尚未新增已验收题目、未执行实验、未得到新的论文结果；不宣称网站/PDF 已构建验收。** 旧讲义、第一至三轮科研 Idea 与历史计划继续保留。
+- 下一步优先将现有 [RQ-2026-001](../research/questions/RQ-2026-001-observation-information.md) 和 [EXP-2026-001](../research/experiments/EXP-2026-001-observation-design.md) 改编为小型材料题组，随后围绕 [内窥镜成像基础](../knowledge/biomedical_engineering/surgical_vision/01_endoscopic_imaging_foundations.md) 设计第二个题组。先完成材料来源核验、参考解与评价量规，不预设研究创新或输出数值。
+- 原“下一次具体任务”和 [六周期讲义计划](NEXT_PHASE_PLAN.md) 是历史安排，不再作为新默认优先级。未来根据题组表现按需补写奇异值、几何推断等知识卡/讲义。
 
 ## 当前执行入口
 
