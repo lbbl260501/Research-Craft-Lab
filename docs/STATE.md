@@ -112,3 +112,9 @@ Google Drive 资料根目录及 Sources / Research Attachments / Release Archive
 - 按用户提出的三道题，新增 [命题、解题、论证研习法](PAPER_THREE_QUESTIONS.md) 与 [研习卡模板](../templates/paper_three_questions.md)，衔接知识综合、方法谱系和问题生成协议。采用逐步揭示训练；前台教材保持学科知识依赖组织。
 - 以 ECCV 2024 PPSNet 为示范，核读 ECVA PDF 的引言、相关工作、§3.1–3.3 可见段落、§4.2 表2–5 与局限。PDF 页面截图请求未成功，未进行视觉版面核查；前驱 LightDepth、Lichy、Depth Anything 仅按文内列明范围核读，未复现实验。
 - 本轮仅更新编写规范、模板与一个示范，不声称整个内窥镜专题已完成覆盖；PR #10 仍待合并，未发布网站。
+
+## 2026-11-24：三题研习与整体编写合一（PR #10 增补）
+
+- 直接扩充 [综合教材编写规范 §7](RESEARCH_SYNTHESIS_STANDARD.md)：以学科知识依赖为文章主线，将跨论文命题、解题、论证的多轴分类、L0–L3 抽象、范式 ID、对照案例、边界与覆盖审查纳入同一编写过程。同步更新三题协议、研习模板。
+- [内窥镜专题地图](../knowledge/biomedical_engineering/surgical_vision/RESEARCH_SYNTHESIS_MAP.md) 新增五篇代表研究的跨论文索引、初步范式条目与一段“从成像模型到学习监督”的综合正文示例。依据 Monodepth2、LightDepth、End2Reg、LightGlue 官方摘要及 PPSNet 摘要/可见贡献段落；保留既有全文核读记录，不扩大其范围。
+- 本轮为编写规范与示范，范式分类非穷尽且尚未全面审核；未完成成像第一篇整体重写、全部方法族覆盖、训练效果验证、论文复现或网站部署。下一步按专题矩阵组织成像与深度相关论文的批量核读和范式归并，再改写正文。
