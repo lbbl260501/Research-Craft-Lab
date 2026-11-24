@@ -8,6 +8,10 @@
 - 连续科研项目：[tracks](../tracks/README.md)
 - 参考资料与核读位置：复用 [literature](../literature/README.md) 及 [knowledge](../knowledge/README.md)
 
+## 材料型开放题示范
+
+- [SV-001｜光度残差能否可靠反映几何误差？](surgical_vision/SV-001-photometric-residual-reliability.md)：以 EndoMapper、LightDepth、C3VDv2 为材料，训练成像建模、文献分析、竞争解释和实验设计。**这是题型示范，不代表当前医学影像生成学习主线被替换。**
+
 ## 首期材料题库
 
 - [医学影像生成模型：九专题、72道分类题](medical_image_generation/README.md)，含概率生成、VAE/GAN、Diffusion、Flow Matching、医学转换、成像反问题、三维结构、评价与低资源技巧。
