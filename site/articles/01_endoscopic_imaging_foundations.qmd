@@ -472,3 +472,8 @@ EndoMapper 数据集工作也专门建立了光度标定流程：采用聚光灯
 ---
 
 [医学影像与生物医学工程知识入口](../README.md) · [数学基础：正问题、反问题与可辨识性](../../math_physical/inverse_problems/01_forward_inverse_identifiability.md) · [当前研究状态](../../../docs/STATE.md)
+
+
+---
+
+*本页为 Research Craft Lab 第一篇在线试读。文献核读范围与公式审查记录将在网站的资料说明页逐步公开。*
