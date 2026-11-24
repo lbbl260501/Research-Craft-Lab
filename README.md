@@ -11,7 +11,8 @@
 - [核心协议：题目驱动的科研学习与研究产出](docs/PROBLEM_DRIVEN_LEARNING.md)
 - [材料题库入口](problems/README.md) · [分级解答](solutions/README.md) · [连续科研主线](tracks/README.md)
 - [题组模板](templates/problem_set.md) · [研究主线模板](templates/research_track.md)
-- **状态**：规则与入口已建立；实际题组、实验结果和新论文成果尚未因此产生。
+- [首批学习材料：医学影像生成模型 · 9专题72题](problems/medical_image_generation/README.md)，[27条参考资料](literature/notes/20261124_medgen_resource_atlas.md)。
+- **当前阶段**：先广泛读材料和分类刷题，暂不筛选论文切口或启动正式研究主线；题目编成不等于已经作答或完成实验。
 
 ## 历史进展：正文与研究设计（2026-11-21）
 
