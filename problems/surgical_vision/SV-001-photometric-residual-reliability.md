@@ -122,4 +122,6 @@ Golhar et al., “C3VDv2 - Colonoscopy 3D video dataset with enhanced realism,�
 
 **这不是要求你现在提出新算法或确定论文选题。** 本题的目标是建立对一个研究问题的完整认识：从方法来源、数学关系、成像机制，到反例、实验与证据边界。
 
+[下一组：SV-002｜单目视频究竟能恢复什么：深度、相机运动与内参的可辨识性？](SV-002-depth-pose-intrinsics-identifiability.md)
+
 [返回科研题库](../README.md)。
