@@ -11,7 +11,8 @@
 ## 材料型开放题示范
 
 - [SV-001｜光度残差能否可靠反映几何误差？](surgical_vision/SV-001-photometric-residual-reliability.md)：以 EndoMapper、LightDepth、C3VDv2 为材料，训练成像建模、文献分析、竞争解释和实验设计。
-- [SV-002｜单目视频究竟能恢复什么：深度、相机运动与内参的可辨识性](surgical_vision/SV-002-depth-pose-intrinsics-identifiability.md)：从单目尺度歧义推进到运动退化、尺度一致性、未知内参及真实数据的度量尺度来源。**SV-001 → SV-002 是同一问题链的学习递进，不代表已经建立论文项目。**
+- [SV-002｜单目视频究竟能恢复什么：深度、相机运动与内参的可辨识性](surgical_vision/SV-002-depth-pose-intrinsics-identifiability.md)：从单目尺度歧义推进到运动退化、尺度一致性、未知内参及真实数据的度量尺度来源。
+- [SV-003｜相机在动，组织也在动：内窥镜视频中的运动究竟来自哪里？](surgical_vision/SV-003-camera-motion-and-tissue-deformation.md)：从静态场景假设推进到相机运动、组织形变、动态外点处理、4D重建及动态几何数据的证据边界。**SV-001 → SV-002 → SV-003 是连续的领域学习链，不代表已经建立论文项目。**
 
 ## 首期材料题库
 

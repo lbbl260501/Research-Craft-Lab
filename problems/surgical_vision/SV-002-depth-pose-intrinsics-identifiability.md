@@ -183,4 +183,6 @@ D'_t(\mathbf p)=sD_t(\mathbf p),\qquad
 **本题是领域学习与科研理解训练，不是论文选题或研究计划。** 不要求下载 SCARED 数据、不要求训练模型，也不预设需要提出新方法。
 
 [上一组：SV-001｜光度残差能否可靠反映几何误差？](SV-001-photometric-residual-reliability.md)  
+[下一组：SV-003｜相机在动，组织也在动：内窥镜视频中的运动究竟来自哪里？](SV-003-camera-motion-and-tissue-deformation.md)
+
 [返回科研题库](../README.md)。
